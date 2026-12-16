@@ -4,6 +4,7 @@ Jogo da memória mobile em React Native, com uma camada de animação própria s
 
 **Português** · [English](README.en.md)
 
+[![CI](https://github.com/EnzoFelyx/memory-game-app/actions/workflows/ci.yml/badge.svg)](https://github.com/EnzoFelyx/memory-game-app/actions/workflows/ci.yml)
 ![Expo](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
@@ -214,6 +215,17 @@ yarn start     # servidor de desenvolvimento
 yarn android   # executa no Android
 yarn ios       # executa no iOS (apenas macOS)
 ```
+
+### Qualidade
+
+```bash
+yarn lint        # ESLint
+yarn typecheck   # TypeScript sem emitir arquivos
+yarn test        # testes com Jest
+yarn format      # formata com o Prettier
+```
+
+O CI roda lint, formatação, typecheck e testes a cada pull request.
 
 O projeto usa build nativo (`expo run:*`), não Expo Go — o Reanimated 4 depende do `react-native-worklets` compilado junto com o app.
 
@@ -523,7 +535,7 @@ src/
 
 Lacunas conhecidas, na ordem em que pretendo resolvê-las:
 
-- **Testes** — é a lacuna mais gritante justamente porque o desenho já preparou o terreno: `shuffle`, `selectCard`, `tick` e `isGameCompleted` são funções puras que não precisam de árvore renderizada para serem verificadas.
+- **Testes de componentes** — as regras do jogo (`GameService`, `CardsService`) já têm testes unitários; o próximo passo é cobrir os viewmodels e as telas com a Testing Library.
 - **Compor os transforms do `GameCard`** num único `useAnimatedStyle`, resolvendo o trade-off descrito acima.
 - **Registrar derrotas** — hoje só vitórias entram no histórico, o que torna a média de tempo otimista demais.
 - **Build distribuível** — EAS Build gerando um APK para download direto, dispensando clonar o repositório para ver o app rodando.

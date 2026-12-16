@@ -4,6 +4,7 @@ A React Native memory game built on a custom animation layer over Reanimated 4, 
 
 [Português](README.md) · **English**
 
+[![CI](https://github.com/EnzoFelyx/memory-game-app/actions/workflows/ci.yml/badge.svg)](https://github.com/EnzoFelyx/memory-game-app/actions/workflows/ci.yml)
 ![Expo](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
@@ -214,6 +215,17 @@ yarn start     # development server
 yarn android   # run on Android
 yarn ios       # run on iOS (macOS only)
 ```
+
+### Quality
+
+```bash
+yarn lint        # ESLint
+yarn typecheck   # TypeScript, no emit
+yarn test        # Jest tests
+yarn format      # format with Prettier
+```
+
+CI runs lint, formatting, typecheck and tests on every pull request.
 
 The project uses a native build (`expo run:*`), not Expo Go — Reanimated 4 depends on `react-native-worklets` being compiled into the app.
 
@@ -523,7 +535,7 @@ src/
 
 Known gaps, in the order I intend to close them:
 
-- **Tests** — the most glaring gap precisely because the design already laid the groundwork: `shuffle`, `selectCard`, `tick`, and `isGameCompleted` are pure functions that need no rendered tree to be verified.
+- **Component tests** — the game rules (`GameService`, `CardsService`) already have unit tests; the next step is covering the viewmodels and screens with Testing Library.
 - **Compose the `GameCard` transforms** into a single `useAnimatedStyle`, resolving the trade-off described above.
 - **Record losses** — only wins make it into the history today, which makes the average time look better than it is.
 - **Distributable build** — EAS Build producing an APK for direct download, so nobody has to clone the repo just to see the app run.
