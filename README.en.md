@@ -6,7 +6,7 @@ A React Native memory game built on a custom animation layer over Reanimated 4, 
 
 [![CI](https://github.com/EnzoFelyx/memory-game-app/actions/workflows/ci.yml/badge.svg)](https://github.com/EnzoFelyx/memory-game-app/actions/workflows/ci.yml)
 ![Expo](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=black)
+![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![Reanimated](https://img.shields.io/badge/Reanimated-4.5-001A72)
 ![Zustand](https://img.shields.io/badge/Zustand-5.0-2B2B2B)
@@ -42,16 +42,16 @@ The project was a deliberate exercise in **motion architecture**. A memory game 
 
 | Technology                  | Version           | Role in the project                                                       |
 | --------------------------- | ----------------- | ------------------------------------------------------------------------- |
-| React Native                | 0.86.3            | Application foundation                                                    |
-| Expo                        | ~57.0.22          | Platform and build                                                        |
-| Expo Router                 | ~57.0.21          | File-based routing, with public and private routes                        |
+| React Native                | 0.88.2            | Application foundation                                                    |
+| Expo                        | ~58.1.3           | Platform and build                                                        |
+| Expo Router                 | ~58.1.0           | File-based routing, with public and private routes                        |
 | TypeScript                  | ~6.0.3            | Static typing, including the View–ViewModel contract                      |
-| Reanimated                  | 4.5.1             | Every animation, running on the UI thread                                 |
-| React Native Worklets       | 0.10.1            | UI → JS bridge (in Reanimated 4, `runOnJS` moved out of the main package) |
+| Reanimated                  | 4.7.1             | Every animation, running on the UI thread                                 |
+| React Native Worklets       | 0.13.0            | UI → JS bridge (in Reanimated 4, `runOnJS` moved out of the main package) |
 | Gesture Handler             | ~2.32.0           | Swipe-to-delete gesture in the history screen                             |
 | Zustand                     | ^5.0.15           | Auth, ranking, match, and animation state                                 |
 | AsyncStorage                | ^3.1.1            | Local persistence for session and ranking                                 |
-| Expo Blur / Linear Gradient | ~57.0.3 / ~57.0.2 | Blurred modal backdrops, card and button gradients                        |
+| Expo Blur / Linear Gradient | ~58.0.6 / ~58.0.4 | Blurred modal backdrops, card and button gradients                        |
 | date-fns                    | ^4.4.0            | Date formatting in the history screen                                     |
 | Baloo 2 (Google Fonts)      | ^0.4.2            | Typography, in five weights                                               |
 
