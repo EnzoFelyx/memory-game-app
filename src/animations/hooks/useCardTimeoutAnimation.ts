@@ -1,43 +1,54 @@
-import { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated"
-import { ANIMATION_TIMINGS } from "../config/animation.config"
+import {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
+import { ANIMATION_TIMINGS } from '../config/animation.config';
 
 export const useCardTimeoutAnimation = () => {
+  const translateY = useSharedValue(0);
 
-    const translateY = useSharedValue(0)
+  const rotation = useSharedValue(0);
 
-    const rotation = useSharedValue(0)
+  const opacity = useSharedValue(1);
 
-    const opacity = useSharedValue(1)
+  const fallTriger = (delay: number) => {
+    const config = ANIMATION_TIMINGS.fall;
 
-    const fallTriger = (delay: number) => {
+    const randomRotation = (Math.random() - 0.5) * 60;
 
-        const config = ANIMATION_TIMINGS.fall
+    translateY.value = withDelay(
+      delay,
+      withTiming(800, { duration: config.duration, easing: Easing.in(Easing.cubic) }),
+    );
 
-        const randomRotation = (Math.random() - 0.5) * 60
+    rotation.value = withDelay(
+      delay,
+      withTiming(randomRotation, { duration: config.rotation, easing: Easing.out(Easing.ease) }),
+    );
 
-        translateY.value = withDelay(delay,
-            withTiming(800, { duration: config.duration, easing: Easing.in(Easing.cubic) }),
-        )
+    opacity.value = withDelay(
+      delay + config.opacityDelay,
+      withTiming(0, { duration: config.opacityDuration }),
+    );
+  };
 
-        rotation.value = withDelay(delay, withTiming(randomRotation, { duration: config.rotation, easing: Easing.out(Easing.ease) }))
+  const resetTrigger = () => {
+    translateY.value = 0;
+    rotation.value = 0;
+    opacity.value = 1;
+  };
 
-        opacity.value = withDelay(delay + config.opacityDelay, withTiming(0, { duration: config.opacityDuration }))
-    }
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: translateY.value }, { rotate: `${rotation.value}deg` }],
+    opacity: opacity.value,
+  }));
 
-    const resetTrigger = () => {
-        translateY.value = 0
-        rotation.value = 0
-        opacity.value = 1
-    }
-
-    const animatedStyle = useAnimatedStyle(() => ({
-        transform: [{ translateY: translateY.value }, { rotate: `${rotation.value}deg` }],
-        opacity: opacity.value,
-    }))
-
-    return {
-        animatedStyle,
-        fallTriger,
-        resetTrigger
-    }
-}
+  return {
+    animatedStyle,
+    fallTriger,
+    resetTrigger,
+  };
+};

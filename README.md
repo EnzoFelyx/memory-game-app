@@ -29,20 +29,20 @@ O projeto foi um exercício deliberado de **arquitetura de movimento**. Um jogo 
 
 ## Stack
 
-| Tecnologia | Versão | Papel no projeto |
-|------------|--------|------------------|
-| React Native | 0.86.3 | Base do aplicativo |
-| Expo | ~57.0.22 | Plataforma e build |
-| Expo Router | ~57.0.21 | Roteamento por arquivos, com rotas públicas e privadas |
-| TypeScript | ~6.0.3 | Tipagem estática, incluindo o contrato entre View e ViewModel |
-| Reanimated | 4.5.1 | Toda a animação, executada na UI thread |
-| React Native Worklets | 0.10.1 | Ponte UI → JS (no Reanimated 4, `runOnJS` saiu do pacote principal) |
-| Gesture Handler | ~2.32.0 | Gesto de swipe-to-delete no histórico |
-| Zustand | ^5.0.15 | Estado de autenticação, ranking, partida e animação |
-| AsyncStorage | ^3.1.1 | Persistência local de sessão e ranking |
-| Expo Blur / Linear Gradient | ~57.0.3 / ~57.0.2 | Fundo desfocado dos modais e gradientes de carta e botão |
-| date-fns | ^4.4.0 | Formatação de data no histórico |
-| Baloo 2 (Google Fonts) | ^0.4.2 | Tipografia, em cinco pesos |
+| Tecnologia                  | Versão            | Papel no projeto                                                    |
+| --------------------------- | ----------------- | ------------------------------------------------------------------- |
+| React Native                | 0.86.3            | Base do aplicativo                                                  |
+| Expo                        | ~57.0.22          | Plataforma e build                                                  |
+| Expo Router                 | ~57.0.21          | Roteamento por arquivos, com rotas públicas e privadas              |
+| TypeScript                  | ~6.0.3            | Tipagem estática, incluindo o contrato entre View e ViewModel       |
+| Reanimated                  | 4.5.1             | Toda a animação, executada na UI thread                             |
+| React Native Worklets       | 0.10.1            | Ponte UI → JS (no Reanimated 4, `runOnJS` saiu do pacote principal) |
+| Gesture Handler             | ~2.32.0           | Gesto de swipe-to-delete no histórico                               |
+| Zustand                     | ^5.0.15           | Estado de autenticação, ranking, partida e animação                 |
+| AsyncStorage                | ^3.1.1            | Persistência local de sessão e ranking                              |
+| Expo Blur / Linear Gradient | ~57.0.3 / ~57.0.2 | Fundo desfocado dos modais e gradientes de carta e botão            |
+| date-fns                    | ^4.4.0            | Formatação de data no histórico                                     |
+| Baloo 2 (Google Fonts)      | ^0.4.2            | Tipografia, em cinco pesos                                          |
 
 ## Decisões Técnicas
 
@@ -55,13 +55,13 @@ As molas são tokens, do mesmo jeito que cores são tokens:
 ```ts
 // src/animations/config/animation.config.ts
 export const SPRING_CONFIG = {
-    press:      { damping: 15, stiffness: 150 } satisfies WithSpringConfig,
-    entryThrow: { damping: 27, stiffness: 180 } satisfies WithSpringConfig,
-    entryDeck:  { damping: 22, stiffness: 140 } satisfies WithSpringConfig,
-    entryScale: { damping: 22, stiffness: 180 } satisfies WithSpringConfig,
-    selection:  { damping: 15, stiffness: 300 } satisfies WithSpringConfig,
-    modal:      { damping: 25, stiffness: 120, mass: 1 } satisfies WithSpringConfig,
-}
+  press: { damping: 15, stiffness: 150 } satisfies WithSpringConfig,
+  entryThrow: { damping: 27, stiffness: 180 } satisfies WithSpringConfig,
+  entryDeck: { damping: 22, stiffness: 140 } satisfies WithSpringConfig,
+  entryScale: { damping: 22, stiffness: 180 } satisfies WithSpringConfig,
+  selection: { damping: 15, stiffness: 300 } satisfies WithSpringConfig,
+  modal: { damping: 25, stiffness: 120, mass: 1 } satisfies WithSpringConfig,
+};
 ```
 
 O `satisfies` valida cada preset contra `WithSpringConfig` sem alargar o tipo — o autocomplete continua conhecendo as chaves exatas.
@@ -77,17 +77,17 @@ A saída aqui foi tornar a duração **calculável**. O tremor do par errado é 
 ```ts
 // src/animations/config/animation.config.ts
 export const MISS_MATCH_TIMINGS = {
-    // tempo que o par errado fica visível antes do shake começar
-    peek: 300,
-    // duração de cada passo do vai-e-vem do shake
-    shakeStep: 50,
-    // quantos ciclos de vai-e-vem depois do impulso inicial
-    shakeCycles: 3,
-}
+  // tempo que o par errado fica visível antes do shake começar
+  peek: 300,
+  // duração de cada passo do vai-e-vem do shake
+  shakeStep: 50,
+  // quantos ciclos de vai-e-vem depois do impulso inicial
+  shakeCycles: 3,
+};
 
 // impulso inicial + (ida e volta * ciclos) + retorno ao centro
 export const SHAKE_DURATION =
-    MISS_MATCH_TIMINGS.shakeStep * (2 + MISS_MATCH_TIMINGS.shakeCycles * 2)
+  MISS_MATCH_TIMINGS.shakeStep * (2 + MISS_MATCH_TIMINGS.shakeCycles * 2);
 ```
 
 E a store da partida — que é lógica de negócio, não de apresentação — importa esses valores para agendar o desvirar:
@@ -109,15 +109,15 @@ O mesmo raciocínio cobre a cascata de entrada e a queda no timeout, em [animati
 
 ```ts
 export const getEntryAnimationDuration = (
-    cardCount: number,
-    animationType: CardEntryAnimationType
+  cardCount: number,
+  animationType: CardEntryAnimationType,
 ) => {
-    const config = ANIMATION_TIMINGS.entry[animationType]
-    const lastCardDelay = (cardCount - 1) * config.delayBetweenCards
-    const springSettaleTime = animationType === 'throw' ? 800 : config.duration
+  const config = ANIMATION_TIMINGS.entry[animationType];
+  const lastCardDelay = (cardCount - 1) * config.delayBetweenCards;
+  const springSettaleTime = animationType === 'throw' ? 800 : config.duration;
 
-    return lastCardDelay + springSettaleTime + 200
-}
+  return lastCardDelay + springSettaleTime + 200;
+};
 ```
 
 O resultado prático: `runOnJS` aparece **duas vezes** no projeto inteiro, e nas duas é genuinamente necessário — o fim de uma animação precisa mexer em estado do React.
@@ -147,7 +147,7 @@ static selectCard(gameState: GameState, cardId: string): {
 }
 ```
 
-A função pura decide *o que aconteceu*; a store decide *o que fazer a respeito ao longo do tempo*. É o que mantém todo o agendamento concentrado num único `switch`, em vez de espalhado pelas telas.
+A função pura decide _o que aconteceu_; a store decide _o que fazer a respeito ao longo do tempo_. É o que mantém todo o agendamento concentrado num único `switch`, em vez de espalhado pelas telas.
 
 ### Coreografia sem callbacks aninhados
 
@@ -155,13 +155,16 @@ Abrir uma partida é uma sequência de quatro tempos. Escrita com `setTimeout` a
 
 ```ts
 // src/screens/game/useGame.viewModel.ts
-const totalAnimationTime = getEntryAnimationDuration(cards.length, entryAnimationType)
+const totalAnimationTime = getEntryAnimationDuration(cards.length, entryAnimationType);
 
 createSequence()
-    .wait(totalAnimationTime + 150).then(previewAllCards)
-    .wait(2000).then(hideAllCards)
-    .wait(300).then(startGame)
-    .run()
+  .wait(totalAnimationTime + 150)
+  .then(previewAllCards)
+  .wait(2000)
+  .then(hideAllCards)
+  .wait(300)
+  .then(startGame)
+  .run();
 ```
 
 Lê-se na ordem em que acontece: as cartas entram, todas abrem por dois segundos, fecham, e o cronômetro começa.
@@ -227,9 +230,9 @@ Onde vive o container depende do que está sendo montado.
 ```tsx
 // src/app/(private)/game.tsx — o arquivo inteiro
 export default function Game() {
-    const viewModel = useGameViewModel()
+  const viewModel = useGameViewModel();
 
-    return <GameView {...viewModel} />
+  return <GameView {...viewModel} />;
 }
 ```
 
@@ -238,15 +241,15 @@ export default function Game() {
 ```tsx
 // src/screens/game/components/CountDown/index.tsx
 export interface CountDownProps {
-    visibleCounting: boolean
-    handleCountdown: () => void
+  visibleCounting: boolean;
+  handleCountdown: () => void;
 }
 
 export const CountDown: FC<CountDownProps> = (params) => {
-    const viewModel = useCountDownViewModel(params)
+  const viewModel = useCountDownViewModel(params);
 
-    return <CountDownOverlayView {...viewModel} />
-}
+  return <CountDownOverlayView {...viewModel} />;
+};
 ```
 
 Nem todo componente tem ViewModel. A regra que emergiu é simples: quem tem lógica, derivação ou animação com estado ganha um; quem só compõe markup — `CardGrid`, `ChallengerList`, `ListHeader` — fica como `FC<Props>` puro.
@@ -258,13 +261,13 @@ Diferente de outros projetos meus, aqui não há NativeWind: é `StyleSheet.crea
 ```tsx
 // src/components/Text/index.tsx
 export const Text: FC<TextProps> = (params) => {
-    return (
-        <RNText
-            {...params}
-            style={[{ fontFamily: "Baloo2_400Regular", color: colors.grayscale.gray100 }, params.style]}
-        />
-    )
-}
+  return (
+    <RNText
+      {...params}
+      style={[{ fontFamily: 'Baloo2_400Regular', color: colors.grayscale.gray100 }, params.style]}
+    />
+  );
+};
 ```
 
 Os defaults são sobrescrevíveis porque `params.style` vem **depois** no array — o componente dá um piso, não uma regra.
@@ -292,19 +295,25 @@ Duas faces sobrepostas em `position: "absolute"`, com `backfaceVisibility: "hidd
 
 ```ts
 // src/screens/game/components/GameCard/useGameCard.viewModel.ts
-const rotation = useSharedValue(card.isFlipped ? 180 : 0)
+const rotation = useSharedValue(card.isFlipped ? 180 : 0);
 
 const frontAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(rotation.value, [0, 180], [0, 180])}deg` }]
-}))
+  transform: [
+    { perspective: 1000 },
+    { rotateY: `${interpolate(rotation.value, [0, 180], [0, 180])}deg` },
+  ],
+}));
 
 const backAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(rotation.value, [0, 180], [180, 360])}deg` }]
-}))
+  transform: [
+    { perspective: 1000 },
+    { rotateY: `${interpolate(rotation.value, [0, 180], [180, 360])}deg` },
+  ],
+}));
 
 useEffect(() => {
-    rotation.value = withSpring(card.isFlipped ? 180 : 0, { duration: 600 })
-}, [card.isFlipped, rotation])
+  rotation.value = withSpring(card.isFlipped ? 180 : 0, { duration: 600 });
+}, [card.isFlipped, rotation]);
 ```
 
 O ponto não é o efeito 3D, é a direção do fluxo: o `Pressable` **não anima nada**. Ele chama `selectCard(card.id)`, o service decide se a jogada é válida, o estado muda, e o `useEffect` reage. Uma carta rejeitada — porque o jogo está em contagem regressiva, ou porque já há duas viradas — não vira nem por um frame, sem precisar de nenhuma verificação na camada de animação.
@@ -315,13 +324,13 @@ Cada partida sorteia um de dois estilos de entrada: `throw`, em que as cartas ch
 
 ```ts
 // src/animations/hooks/useCardEntryAnimation.ts
-const delay = cardIndex * config.delayBetweenCards
+const delay = cardIndex * config.delayBetweenCards;
 
-translateX.value = ENTRY_ANIMATION_START_POSITIONS.throw.x   // teleporta
-translateY.value = ENTRY_ANIMATION_START_POSITIONS.throw.y
-rotation.value = -30
+translateX.value = ENTRY_ANIMATION_START_POSITIONS.throw.x; // teleporta
+translateY.value = ENTRY_ANIMATION_START_POSITIONS.throw.y;
+rotation.value = -30;
 
-translateX.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow))
+translateX.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow));
 ```
 
 O truque é atribuir a posição crua e reatribuir animado no mesmo tick: a carta salta para fora da tela e é puxada de volta.
@@ -336,16 +345,16 @@ A vitória dispara um estouro de 40 peças, seguido de duas peças a cada 500ms.
 ```tsx
 // src/components/Confetti/ConfettiPiece.tsx
 const animatedStyle = useAnimatedStyle(() => {
-    const translateY = interpolate(progress.value, [0, 1], [-50, screenHeight + 100])
+  const translateY = interpolate(progress.value, [0, 1], [-50, screenHeight + 100]);
 
-    const swingPhase = progress.value * Math.PI * 6
-    const translateX = Math.sin(swingPhase) * swingAmount * swingDuration
+  const swingPhase = progress.value * Math.PI * 6;
+  const translateX = Math.sin(swingPhase) * swingAmount * swingDuration;
 
-    return {
-        transform: [{ translateX }, { translateY }, { rotateZ: `${rotateZ.value}deg` }],
-        opacity: interpolate(progress.value, [0, 0.05, 0.9, 1], [0, 1, 1, 0])
-    }
-})
+  return {
+    transform: [{ translateX }, { translateY }, { rotateZ: `${rotateZ.value}deg` }],
+    opacity: interpolate(progress.value, [0, 0.05, 0.9, 1], [0, 1, 1, 0]),
+  };
+});
 ```
 
 Queda, balanço senoidal de três períodos, rotação e fade saem todos de matemática sobre o mesmo valor — não de quatro animações concorrentes.
@@ -355,10 +364,10 @@ A variação vem de uma factory pura que sorteia sete eixos por peça (cor entre
 ```ts
 // src/components/ConfettiEffect/useConfettiEffect.viewModel.ts
 const cleanUp = useCallback(() => {
-    const now = Date.now()
-    const maxLifeTime = 6000
-    setPieces((prev) => prev.filter((confetti) => now - confetti.createdAt < maxLifeTime))
-}, [])
+  const now = Date.now();
+  const maxLifeTime = 6000;
+  setPieces((prev) => prev.filter((confetti) => now - confetti.createdAt < maxLifeTime));
+}, []);
 ```
 
 Sem isso o array cresceria enquanto o modal estivesse aberto.
@@ -374,13 +383,13 @@ Excluir uma partida do histórico são duas animações em sequência, não uma.
 // src/animations/hooks/useSwipeToDelete.ts
 // 1ª fase: o card sai da tela
 translateX.value = withTiming(-SCREEN_WIDTH, { duration: 250 }, (finished) => {
-    if (!finished) return
+  if (!finished) return;
 
-    // 2ª fase: só agora a altura colapsa → o próximo card sobe
-    itemHeight.value = withTiming(0, { duration: 250 }, (collapsed) => {
-        if (collapsed) runOnJS(onDelete)()
-    })
-})
+  // 2ª fase: só agora a altura colapsa → o próximo card sobe
+  itemHeight.value = withTiming(0, { duration: 250 }, (collapsed) => {
+    if (collapsed) runOnJS(onDelete)();
+  });
+});
 ```
 
 O `onDelete` só chega ao React no fim da segunda fase, então o item nunca desaparece antes da animação terminar.
@@ -398,20 +407,20 @@ No Android, o botão e o gesto de voltar são interceptados antes de a tela sair
 
 ```ts
 // src/screens/game/useGame.viewModel.ts
-usePreventRemove(status === "playing", handleOpenExitModal)
+usePreventRemove(status === 'playing', handleOpenExitModal);
 ```
 
 No iOS, o swipe de borda nativo não pode ser interceptado — a tela sai e é puxada de volta, o que fica péssimo. A solução foi desligá-lo durante a partida:
 
 ```ts
-const isGameActive = status === "playing" || status === "paused"
+const isGameActive = status === 'playing' || status === 'paused';
 
 useEffect(() => {
-    navigation.setOptions({ gestureEnabled: !isGameActive })
-}, [navigation, isGameActive])
+  navigation.setOptions({ gestureEnabled: !isGameActive });
+}, [navigation, isGameActive]);
 ```
 
-Mas desligar um gesto nativo cria um problema novo: o usuário ainda vai tentar usá-lo, e agora nada acontece. O `EdgeSwipeDetector` recupera o gesto perdido como *intenção* de sair — uma faixa invisível de 24px na borda esquerda, só no iOS, que abre o mesmo modal:
+Mas desligar um gesto nativo cria um problema novo: o usuário ainda vai tentar usá-lo, e agora nada acontece. O `EdgeSwipeDetector` recupera o gesto perdido como _intenção_ de sair — uma faixa invisível de 24px na borda esquerda, só no iOS, que abre o mesmo modal:
 
 ```tsx
 // src/screens/game/components/EdgeSwipeDetector/index.tsx
@@ -436,7 +445,7 @@ Os três caminhos convergem no mesmo `ExitConfirmModal`, e abrir o modal pausa o
 
 ```ts
 // src/shared/interfaces/difficulty.ts — o arquivo inteiro
-export type Difficulty = "Fácil" | "Médio" | "Difícil"
+export type Difficulty = 'Fácil' | 'Médio' | 'Difícil';
 ```
 
 Esse tipo de uma linha é a chave de três `Record<Difficulty, …>` espalhados pelo projeto: `diffConfigs` (tempo limite), `diffColors` (cor) e `difficultyWeight` (peso no ranking). Adicionar um quarto nível quebra a compilação nos três lugares — não existe caminho em que um nível novo passe despercebido com um valor default silencioso.

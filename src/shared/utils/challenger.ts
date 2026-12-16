@@ -1,47 +1,47 @@
-import { colors, gradients } from "@/styles/colors"
-import { ImageSourcePropType } from "react-native"
-import { Difficulty } from "../interfaces/difficulty"
+import { colors, gradients } from '@/styles/colors';
+import { ImageSourcePropType } from 'react-native';
+import { Difficulty } from '../interfaces/difficulty';
 
 export interface CardItem {
-  name: string
-  image?: ImageSourcePropType
+  name: string;
+  image?: ImageSourcePropType;
 }
 
 export interface ChallengeTheme {
-  id: string
-  title: string
-  cards: CardItem[]
-  gradient?: [string, string]
-  arrowColor?: string
+  id: string;
+  title: string;
+  cards: CardItem[];
+  gradient?: [string, string];
+  arrowColor?: string;
 }
 
-export type GameStatus = 'idle' | 'countdown' | 'playing' | 'paused' | 'finished' | 'timeout'
+export type GameStatus = 'idle' | 'countdown' | 'playing' | 'paused' | 'finished' | 'timeout';
 
 export interface Challenge {
-  id: string
-  title: string
-  difficulty: Difficulty
-  estimedTime: string
-  timeLimit: number
-  cards: CardItem[]
-  gradient?: [string, string]
+  id: string;
+  title: string;
+  difficulty: Difficulty;
+  estimedTime: string;
+  timeLimit: number;
+  cards: CardItem[];
+  gradient?: [string, string];
 }
 
 export interface GameState {
-  status: GameStatus
-  challenge: Challenge | null
-  selectedCards: StoreCard[]
-  timeRemaing: number
-  timeElapsed: number
-  startedAt: Date | null
-  cards: StoreCard[]
-  missMatchedIds: string[]
+  status: GameStatus;
+  challenge: Challenge | null;
+  selectedCards: StoreCard[];
+  timeRemaing: number;
+  timeElapsed: number;
+  startedAt: Date | null;
+  cards: StoreCard[];
+  missMatchedIds: string[];
 }
 
 export interface GameResult {
-  completed: boolean
-  timeElapsed: number
-  challenge: Challenge
+  completed: boolean;
+  timeElapsed: number;
+  challenge: Challenge;
 }
 
 export const challengeTheme: ChallengeTheme[] = [
@@ -102,34 +102,34 @@ export const challengeTheme: ChallengeTheme[] = [
     gradient: gradients.cyanDark as [string, string],
     arrowColor: colors.accent.cyan,
   },
-]
+];
 
 export interface StoreCard extends CardItem {
-  id: string
-  isFlipped: boolean
-  isMatched: boolean
+  id: string;
+  isFlipped: boolean;
+  isMatched: boolean;
 }
 
 export interface DiffConfig {
-  diff: Difficulty,
-  timeLimit: number
-  estimedTime: string
+  diff: Difficulty;
+  timeLimit: number;
+  estimedTime: string;
 }
 
 export const diffConfigs: Record<Difficulty, DiffConfig> = {
   Fácil: {
-    diff: "Fácil",
+    diff: 'Fácil',
     timeLimit: 60,
-    estimedTime: "45 sec"
+    estimedTime: '45 sec',
   },
   Médio: {
-    diff: "Médio",
+    diff: 'Médio',
     timeLimit: 30,
-    estimedTime: "20 sec"
+    estimedTime: '20 sec',
   },
   Difícil: {
-    diff: "Difícil",
+    diff: 'Difícil',
     timeLimit: 15,
-    estimedTime: "10 sec"
-  }
-}
+    estimedTime: '10 sec',
+  },
+};

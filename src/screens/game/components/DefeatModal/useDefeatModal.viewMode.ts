@@ -1,18 +1,17 @@
-import { useModalAnimation } from "@/animations/hooks/useModalAnimation"
-import { DefeatModalParams } from "."
+import { useModalAnimation } from '@/animations/hooks/useModalAnimation';
+import { DefeatModalParams } from '.';
 
 export const useDefeatModalViewMode = ({ onGoHome, onTryAgain, visible }: DefeatModalParams) => {
+  const { animatedStyle, close } = useModalAnimation({ isVisible: visible });
 
-    const { animatedStyle, close } = useModalAnimation({ isVisible: visible })
+  const handleTryAgain = () => {
+    close(onTryAgain);
+  };
 
-    const handleTryAgain = () => {
-        close(onTryAgain)
-    }
-
-    return {
-        onGoHome,
-        visible,
-        animatedStyle,
-        handleTryAgain
-    }
-}
+  return {
+    onGoHome,
+    visible,
+    animatedStyle,
+    handleTryAgain,
+  };
+};

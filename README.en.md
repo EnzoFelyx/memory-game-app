@@ -25,24 +25,24 @@ A memory game with technology themes, where every match crosses two independent 
 - **Persisted history** with a podium, aggregate statistics, and swipe-to-delete
 - **No backend and no environment variables** — clone it, install it, run it
 
-The project was a deliberate exercise in **motion architecture**. A memory game is trivial as business logic: compare two names and count the seconds. What makes it a *game* is the time between things — how long the wrong card stays visible before it shakes, how long it shakes before flipping back, when the defeat modal is allowed to appear without cutting the animation short. That timing usually ends up as `setTimeout(…, 700)` scattered across the codebase. Here it is treated as a layer with its own design tokens, and the game rules **import** that layer instead of guessing at its numbers.
+The project was a deliberate exercise in **motion architecture**. A memory game is trivial as business logic: compare two names and count the seconds. What makes it a _game_ is the time between things — how long the wrong card stays visible before it shakes, how long it shakes before flipping back, when the defeat modal is allowed to appear without cutting the animation short. That timing usually ends up as `setTimeout(…, 700)` scattered across the codebase. Here it is treated as a layer with its own design tokens, and the game rules **import** that layer instead of guessing at its numbers.
 
 ## Stack
 
-| Technology | Version | Role in the project |
-|------------|---------|---------------------|
-| React Native | 0.86.3 | Application foundation |
-| Expo | ~57.0.22 | Platform and build |
-| Expo Router | ~57.0.21 | File-based routing, with public and private routes |
-| TypeScript | ~6.0.3 | Static typing, including the View–ViewModel contract |
-| Reanimated | 4.5.1 | Every animation, running on the UI thread |
-| React Native Worklets | 0.10.1 | UI → JS bridge (in Reanimated 4, `runOnJS` moved out of the main package) |
-| Gesture Handler | ~2.32.0 | Swipe-to-delete gesture in the history screen |
-| Zustand | ^5.0.15 | Auth, ranking, match, and animation state |
-| AsyncStorage | ^3.1.1 | Local persistence for session and ranking |
-| Expo Blur / Linear Gradient | ~57.0.3 / ~57.0.2 | Blurred modal backdrops, card and button gradients |
-| date-fns | ^4.4.0 | Date formatting in the history screen |
-| Baloo 2 (Google Fonts) | ^0.4.2 | Typography, in five weights |
+| Technology                  | Version           | Role in the project                                                       |
+| --------------------------- | ----------------- | ------------------------------------------------------------------------- |
+| React Native                | 0.86.3            | Application foundation                                                    |
+| Expo                        | ~57.0.22          | Platform and build                                                        |
+| Expo Router                 | ~57.0.21          | File-based routing, with public and private routes                        |
+| TypeScript                  | ~6.0.3            | Static typing, including the View–ViewModel contract                      |
+| Reanimated                  | 4.5.1             | Every animation, running on the UI thread                                 |
+| React Native Worklets       | 0.10.1            | UI → JS bridge (in Reanimated 4, `runOnJS` moved out of the main package) |
+| Gesture Handler             | ~2.32.0           | Swipe-to-delete gesture in the history screen                             |
+| Zustand                     | ^5.0.15           | Auth, ranking, match, and animation state                                 |
+| AsyncStorage                | ^3.1.1            | Local persistence for session and ranking                                 |
+| Expo Blur / Linear Gradient | ~57.0.3 / ~57.0.2 | Blurred modal backdrops, card and button gradients                        |
+| date-fns                    | ^4.4.0            | Date formatting in the history screen                                     |
+| Baloo 2 (Google Fonts)      | ^0.4.2            | Typography, in five weights                                               |
 
 ## Technical Decisions
 
@@ -55,13 +55,13 @@ Springs are tokens, the same way colors are tokens:
 ```ts
 // src/animations/config/animation.config.ts
 export const SPRING_CONFIG = {
-    press:      { damping: 15, stiffness: 150 } satisfies WithSpringConfig,
-    entryThrow: { damping: 27, stiffness: 180 } satisfies WithSpringConfig,
-    entryDeck:  { damping: 22, stiffness: 140 } satisfies WithSpringConfig,
-    entryScale: { damping: 22, stiffness: 180 } satisfies WithSpringConfig,
-    selection:  { damping: 15, stiffness: 300 } satisfies WithSpringConfig,
-    modal:      { damping: 25, stiffness: 120, mass: 1 } satisfies WithSpringConfig,
-}
+  press: { damping: 15, stiffness: 150 } satisfies WithSpringConfig,
+  entryThrow: { damping: 27, stiffness: 180 } satisfies WithSpringConfig,
+  entryDeck: { damping: 22, stiffness: 140 } satisfies WithSpringConfig,
+  entryScale: { damping: 22, stiffness: 180 } satisfies WithSpringConfig,
+  selection: { damping: 15, stiffness: 300 } satisfies WithSpringConfig,
+  modal: { damping: 25, stiffness: 120, mass: 1 } satisfies WithSpringConfig,
+};
 ```
 
 `satisfies` validates each preset against `WithSpringConfig` without widening the type — autocomplete still knows the exact keys.
@@ -77,17 +77,17 @@ The way out here was making the duration **computable**. The wrong-pair shake is
 ```ts
 // src/animations/config/animation.config.ts
 export const MISS_MATCH_TIMINGS = {
-    // how long the wrong pair stays visible before the shake starts
-    peek: 300,
-    // duration of each step of the shake's back-and-forth
-    shakeStep: 50,
-    // how many back-and-forth cycles after the initial kick
-    shakeCycles: 3,
-}
+  // how long the wrong pair stays visible before the shake starts
+  peek: 300,
+  // duration of each step of the shake's back-and-forth
+  shakeStep: 50,
+  // how many back-and-forth cycles after the initial kick
+  shakeCycles: 3,
+};
 
 // initial kick + (there and back * cycles) + return to center
 export const SHAKE_DURATION =
-    MISS_MATCH_TIMINGS.shakeStep * (2 + MISS_MATCH_TIMINGS.shakeCycles * 2)
+  MISS_MATCH_TIMINGS.shakeStep * (2 + MISS_MATCH_TIMINGS.shakeCycles * 2);
 ```
 
 And the match store — which is business logic, not presentation — imports those values to schedule the flip-back:
@@ -109,15 +109,15 @@ The same reasoning covers the entrance cascade and the timeout fall, in [animati
 
 ```ts
 export const getEntryAnimationDuration = (
-    cardCount: number,
-    animationType: CardEntryAnimationType
+  cardCount: number,
+  animationType: CardEntryAnimationType,
 ) => {
-    const config = ANIMATION_TIMINGS.entry[animationType]
-    const lastCardDelay = (cardCount - 1) * config.delayBetweenCards
-    const springSettaleTime = animationType === 'throw' ? 800 : config.duration
+  const config = ANIMATION_TIMINGS.entry[animationType];
+  const lastCardDelay = (cardCount - 1) * config.delayBetweenCards;
+  const springSettaleTime = animationType === 'throw' ? 800 : config.duration;
 
-    return lastCardDelay + springSettaleTime + 200
-}
+  return lastCardDelay + springSettaleTime + 200;
+};
 ```
 
 The practical result: `runOnJS` appears **twice** in the entire project, and in both places it is genuinely required — the end of an animation needs to touch React state.
@@ -147,7 +147,7 @@ static selectCard(gameState: GameState, cardId: string): {
 }
 ```
 
-The pure function decides *what happened*; the store decides *what to do about it over time*. That is what keeps all the scheduling concentrated in a single `switch` instead of spread across the screens.
+The pure function decides _what happened_; the store decides _what to do about it over time_. That is what keeps all the scheduling concentrated in a single `switch` instead of spread across the screens.
 
 ### Choreography without nested callbacks
 
@@ -155,13 +155,16 @@ Opening a match is a four-beat sequence. Written with nested `setTimeout`, it be
 
 ```ts
 // src/screens/game/useGame.viewModel.ts
-const totalAnimationTime = getEntryAnimationDuration(cards.length, entryAnimationType)
+const totalAnimationTime = getEntryAnimationDuration(cards.length, entryAnimationType);
 
 createSequence()
-    .wait(totalAnimationTime + 150).then(previewAllCards)
-    .wait(2000).then(hideAllCards)
-    .wait(300).then(startGame)
-    .run()
+  .wait(totalAnimationTime + 150)
+  .then(previewAllCards)
+  .wait(2000)
+  .then(hideAllCards)
+  .wait(300)
+  .then(startGame)
+  .run();
 ```
 
 It reads in the order it happens: the cards come in, they all open for two seconds, they close, and the clock starts.
@@ -218,7 +221,7 @@ The project uses a native build (`expo run:*`), not Expo Go — Reanimated 4 dep
 
 ### The MVVM triad, in two variations
 
-Every View is typed as `FC<ReturnType<typeof useXViewModel>>`. That holds for **15 out of 15** `*.view.tsx` files in the project, and the important detail is that the View imports the hook **only to extract the type** — it never calls it. There isn't a single duplicated props interface in the repository: the ViewModel's return value *is* the contract.
+Every View is typed as `FC<ReturnType<typeof useXViewModel>>`. That holds for **15 out of 15** `*.view.tsx` files in the project, and the important detail is that the View imports the hook **only to extract the type** — it never calls it. There isn't a single duplicated props interface in the repository: the ViewModel's return value _is_ the contract.
 
 Where the container lives depends on what is being assembled.
 
@@ -227,9 +230,9 @@ Where the container lives depends on what is being assembled.
 ```tsx
 // src/app/(private)/game.tsx — the entire file
 export default function Game() {
-    const viewModel = useGameViewModel()
+  const viewModel = useGameViewModel();
 
-    return <GameView {...viewModel} />
+  return <GameView {...viewModel} />;
 }
 ```
 
@@ -238,15 +241,15 @@ export default function Game() {
 ```tsx
 // src/screens/game/components/CountDown/index.tsx
 export interface CountDownProps {
-    visibleCounting: boolean
-    handleCountdown: () => void
+  visibleCounting: boolean;
+  handleCountdown: () => void;
 }
 
 export const CountDown: FC<CountDownProps> = (params) => {
-    const viewModel = useCountDownViewModel(params)
+  const viewModel = useCountDownViewModel(params);
 
-    return <CountDownOverlayView {...viewModel} />
-}
+  return <CountDownOverlayView {...viewModel} />;
+};
 ```
 
 Not every component gets a ViewModel. The rule that emerged is simple: anything with logic, derivation, or stateful animation gets one; anything that only composes markup — `CardGrid`, `ChallengerList`, `ListHeader` — stays a plain `FC<Props>`.
@@ -258,20 +261,20 @@ Unlike other projects of mine, there's no NativeWind here: it's `StyleSheet.crea
 ```tsx
 // src/components/Text/index.tsx
 export const Text: FC<TextProps> = (params) => {
-    return (
-        <RNText
-            {...params}
-            style={[{ fontFamily: "Baloo2_400Regular", color: colors.grayscale.gray100 }, params.style]}
-        />
-    )
-}
+  return (
+    <RNText
+      {...params}
+      style={[{ fontFamily: 'Baloo2_400Regular', color: colors.grayscale.gray100 }, params.style]}
+    />
+  );
+};
 ```
 
 The defaults stay overridable because `params.style` comes **after** in the array — the component sets a floor, not a rule.
 
 ### Declarative route protection
 
-Expo Router 57 lets you make a route's *existence* conditional instead of redirecting away from it:
+Expo Router 57 lets you make a route's _existence_ conditional instead of redirecting away from it:
 
 ```tsx
 // src/app/_layout.tsx
@@ -292,19 +295,25 @@ Two faces stacked with `position: "absolute"` and `backfaceVisibility: "hidden"`
 
 ```ts
 // src/screens/game/components/GameCard/useGameCard.viewModel.ts
-const rotation = useSharedValue(card.isFlipped ? 180 : 0)
+const rotation = useSharedValue(card.isFlipped ? 180 : 0);
 
 const frontAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(rotation.value, [0, 180], [0, 180])}deg` }]
-}))
+  transform: [
+    { perspective: 1000 },
+    { rotateY: `${interpolate(rotation.value, [0, 180], [0, 180])}deg` },
+  ],
+}));
 
 const backAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ perspective: 1000 }, { rotateY: `${interpolate(rotation.value, [0, 180], [180, 360])}deg` }]
-}))
+  transform: [
+    { perspective: 1000 },
+    { rotateY: `${interpolate(rotation.value, [0, 180], [180, 360])}deg` },
+  ],
+}));
 
 useEffect(() => {
-    rotation.value = withSpring(card.isFlipped ? 180 : 0, { duration: 600 })
-}, [card.isFlipped, rotation])
+  rotation.value = withSpring(card.isFlipped ? 180 : 0, { duration: 600 });
+}, [card.isFlipped, rotation]);
 ```
 
 The point isn't the 3D effect, it's the direction of the flow: the `Pressable` **animates nothing**. It calls `selectCard(card.id)`, the service decides whether the move is legal, the state changes, and the `useEffect` reacts. A rejected card — because the game is still counting down, or because two cards are already face up — doesn't flip even for a single frame, and the animation layer needs no validation of its own.
@@ -315,13 +324,13 @@ Every match draws one of two entrance styles: `throw`, where the cards arrive fr
 
 ```ts
 // src/animations/hooks/useCardEntryAnimation.ts
-const delay = cardIndex * config.delayBetweenCards
+const delay = cardIndex * config.delayBetweenCards;
 
-translateX.value = ENTRY_ANIMATION_START_POSITIONS.throw.x   // teleports
-translateY.value = ENTRY_ANIMATION_START_POSITIONS.throw.y
-rotation.value = -30
+translateX.value = ENTRY_ANIMATION_START_POSITIONS.throw.x; // teleports
+translateY.value = ENTRY_ANIMATION_START_POSITIONS.throw.y;
+rotation.value = -30;
 
-translateX.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow))
+translateX.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow));
 ```
 
 The trick is assigning the raw position and reassigning it animated within the same tick: the card jumps off-screen and gets pulled back.
@@ -336,16 +345,16 @@ A win fires a burst of 40 pieces, followed by two pieces every 500ms. Each piece
 ```tsx
 // src/components/Confetti/ConfettiPiece.tsx
 const animatedStyle = useAnimatedStyle(() => {
-    const translateY = interpolate(progress.value, [0, 1], [-50, screenHeight + 100])
+  const translateY = interpolate(progress.value, [0, 1], [-50, screenHeight + 100]);
 
-    const swingPhase = progress.value * Math.PI * 6
-    const translateX = Math.sin(swingPhase) * swingAmount * swingDuration
+  const swingPhase = progress.value * Math.PI * 6;
+  const translateX = Math.sin(swingPhase) * swingAmount * swingDuration;
 
-    return {
-        transform: [{ translateX }, { translateY }, { rotateZ: `${rotateZ.value}deg` }],
-        opacity: interpolate(progress.value, [0, 0.05, 0.9, 1], [0, 1, 1, 0])
-    }
-})
+  return {
+    transform: [{ translateX }, { translateY }, { rotateZ: `${rotateZ.value}deg` }],
+    opacity: interpolate(progress.value, [0, 0.05, 0.9, 1], [0, 1, 1, 0]),
+  };
+});
 ```
 
 Fall, a three-period sine swing, rotation, and fade all come out of arithmetic over the same value — not four competing animations.
@@ -355,10 +364,10 @@ The variety comes from a pure factory that randomizes seven axes per piece (colo
 ```ts
 // src/components/ConfettiEffect/useConfettiEffect.viewModel.ts
 const cleanUp = useCallback(() => {
-    const now = Date.now()
-    const maxLifeTime = 6000
-    setPieces((prev) => prev.filter((confetti) => now - confetti.createdAt < maxLifeTime))
-}, [])
+  const now = Date.now();
+  const maxLifeTime = 6000;
+  setPieces((prev) => prev.filter((confetti) => now - confetti.createdAt < maxLifeTime));
+}, []);
 ```
 
 Without it the array would grow for as long as the modal stayed open.
@@ -374,13 +383,13 @@ Deleting a match from the history is two animations in sequence, not one. If the
 // src/animations/hooks/useSwipeToDelete.ts
 // phase 1: the card leaves the screen
 translateX.value = withTiming(-SCREEN_WIDTH, { duration: 250 }, (finished) => {
-    if (!finished) return
+  if (!finished) return;
 
-    // phase 2: only now does the height collapse → the next card moves up
-    itemHeight.value = withTiming(0, { duration: 250 }, (collapsed) => {
-        if (collapsed) runOnJS(onDelete)()
-    })
-})
+  // phase 2: only now does the height collapse → the next card moves up
+  itemHeight.value = withTiming(0, { duration: 250 }, (collapsed) => {
+    if (collapsed) runOnJS(onDelete)();
+  });
+});
 ```
 
 `onDelete` only reaches React at the end of the second phase, so the item never disappears before the animation is done.
@@ -398,20 +407,20 @@ On Android, the back button and gesture are intercepted before the screen can le
 
 ```ts
 // src/screens/game/useGame.viewModel.ts
-usePreventRemove(status === "playing", handleOpenExitModal)
+usePreventRemove(status === 'playing', handleOpenExitModal);
 ```
 
 On iOS, the native edge swipe can't be intercepted — the screen leaves and gets yanked back, which looks terrible. The fix was turning it off during a match:
 
 ```ts
-const isGameActive = status === "playing" || status === "paused"
+const isGameActive = status === 'playing' || status === 'paused';
 
 useEffect(() => {
-    navigation.setOptions({ gestureEnabled: !isGameActive })
-}, [navigation, isGameActive])
+  navigation.setOptions({ gestureEnabled: !isGameActive });
+}, [navigation, isGameActive]);
 ```
 
-But disabling a native gesture creates a new problem: users will still reach for it, and now nothing happens. `EdgeSwipeDetector` recovers the lost gesture as an *intent* to leave — an invisible 24px strip on the left edge, iOS only, opening the same modal:
+But disabling a native gesture creates a new problem: users will still reach for it, and now nothing happens. `EdgeSwipeDetector` recovers the lost gesture as an _intent_ to leave — an invisible 24px strip on the left edge, iOS only, opening the same modal:
 
 ```tsx
 // src/screens/game/components/EdgeSwipeDetector/index.tsx
@@ -436,7 +445,7 @@ All three paths converge on the same `ExitConfirmModal`, and opening the modal p
 
 ```ts
 // src/shared/interfaces/difficulty.ts — the entire file
-export type Difficulty = "Fácil" | "Médio" | "Difícil"
+export type Difficulty = 'Fácil' | 'Médio' | 'Difícil';
 ```
 
 That one-line type (the literals are the Portuguese labels shown in the UI: Easy, Medium, Hard) is the key of three `Record<Difficulty, …>` maps across the project: `diffConfigs` (time limit), `diffColors` (color), and `difficultyWeight` (ranking weight). Adding a fourth level breaks compilation in all three places — there is no path where a new level slips through with a silent default.

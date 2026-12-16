@@ -1,8 +1,8 @@
-import { DarkTheme, Stack, ThemeProvider } from "expo-router";
-import "react-native-reanimated";
+import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import 'react-native-reanimated';
 
-import { useAuthStore } from "@/shared/stores/auth.store";
-import { colors } from "@/styles/colors";
+import { useAuthStore } from '@/shared/stores/auth.store';
+import { colors } from '@/styles/colors';
 
 import { Baloo2_400Regular } from '@expo-google-fonts/baloo-2/400Regular';
 import { Baloo2_500Medium } from '@expo-google-fonts/baloo-2/500Medium';
@@ -10,9 +10,9 @@ import { Baloo2_600SemiBold } from '@expo-google-fonts/baloo-2/600SemiBold';
 import { Baloo2_700Bold } from '@expo-google-fonts/baloo-2/700Bold';
 import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
 import { useFonts } from '@expo-google-fonts/baloo-2/useFonts';
-import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -26,7 +26,6 @@ const theme = {
 };
 
 export default function RootLayout() {
-
   const { user } = useAuthStore();
 
   let [fontsLoaded, fontError] = useFonts({
@@ -34,7 +33,7 @@ export default function RootLayout() {
     Baloo2_500Medium,
     Baloo2_600SemiBold,
     Baloo2_700Bold,
-    Baloo2_800ExtraBold
+    Baloo2_800ExtraBold,
   });
 
   useEffect(() => {
