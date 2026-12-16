@@ -19,12 +19,12 @@ O vídeo percorre o fluxo completo: login, escolha de tema e dificuldade, contag
 
 ## Telas
 
-| Login | Desafios | Preview | Partida |
-|:---:|:---:|:---:|:---:|
+|                                 Login                                  |                                       Desafios                                        |                                            Preview                                             |                                     Partida                                     |
+| :--------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------: |
 | <img src="docs/screenshots/login.png" width="200" alt="Tela de login"> | <img src="docs/screenshots/home.png" width="200" alt="Escolha de tema e dificuldade"> | <img src="docs/screenshots/preview.png" width="200" alt="Preview com todas as cartas abertas"> | <img src="docs/screenshots/partida.png" width="200" alt="Partida em andamento"> |
 
-| Vitória | Tempo esgotado | Histórico |
-|:---:|:---:|:---:|
+|                                         Vitória                                          |                                      Tempo esgotado                                       |                                    Histórico                                     |
+| :--------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: |
 | <img src="docs/screenshots/vitoria.png" width="200" alt="Modal de vitória com confetti"> | <img src="docs/screenshots/tempo-esgotado.png" width="200" alt="Modal de tempo esgotado"> | <img src="docs/screenshots/historico.png" width="200" alt="Histórico com pódio"> |
 
 ## Sobre o Projeto
