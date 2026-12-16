@@ -17,6 +17,16 @@ Jogo da memória mobile em React Native, com uma camada de animação própria s
 
 O vídeo percorre o fluxo completo: login, escolha de tema e dificuldade, contagem regressiva, a entrada coreografada das cartas, o preview de dois segundos, o flip 3D durante a partida, o tremor no par errado, a queda das cartas quando o tempo acaba, o confetti da vitória e o histórico com exclusão por swipe.
 
+## Telas
+
+|                                 Login                                  |                                       Desafios                                        |                                            Preview                                             |                                     Partida                                     |
+| :--------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------: |
+| <img src="docs/screenshots/login.png" width="200" alt="Tela de login"> | <img src="docs/screenshots/home.png" width="200" alt="Escolha de tema e dificuldade"> | <img src="docs/screenshots/preview.png" width="200" alt="Preview com todas as cartas abertas"> | <img src="docs/screenshots/partida.png" width="200" alt="Partida em andamento"> |
+
+|                                         Vitória                                          |                                      Tempo esgotado                                       |                                    Histórico                                     |
+| :--------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: |
+| <img src="docs/screenshots/vitoria.png" width="200" alt="Modal de vitória com confetti"> | <img src="docs/screenshots/tempo-esgotado.png" width="200" alt="Modal de tempo esgotado"> | <img src="docs/screenshots/historico.png" width="200" alt="Histórico com pódio"> |
+
 ## Sobre o Projeto
 
 Jogo da memória com temas de tecnologia, onde cada partida cruza dois eixos independentes: o **tema** define quais cartas entram em jogo, a **dificuldade** define quanto tempo você tem.
