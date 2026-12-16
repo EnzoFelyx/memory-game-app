@@ -14,9 +14,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- Expo SDK 58 (React Native 0.88.2), com o app gerado no ciclo de vida UIScene, e Jest 30 (586ab41).
 - Código formatado com o Prettier.
 - Shared values do Reanimated passam a ser escritos com `set()` em vez da propriedade `value`, como pede a regra do React Compiler.
 
 ### Corrigido
 
+- O app fechava ao abrir no iOS 27 quando compilado com o Xcode 27. O iOS mínimo continua 16.4 (586ab41).
 - Arrays de dependência de hooks incompletos apontados pelo ESLint.
