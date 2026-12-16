@@ -17,6 +17,16 @@ A React Native memory game built on a custom animation layer over Reanimated 4, 
 
 The video walks through the full flow: login, picking a theme and a difficulty, the countdown, the choreographed card entrance, the two-second preview, the 3D flip during play, the shake on a wrong pair, the cards falling when time runs out, the victory confetti, and the history with swipe-to-delete.
 
+## Screenshots
+
+| Login | Challenges | Preview | Game |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/login.png" width="200" alt="Login screen"> | <img src="docs/screenshots/home.png" width="200" alt="Theme and difficulty selection"> | <img src="docs/screenshots/preview.png" width="200" alt="Preview with all cards face up"> | <img src="docs/screenshots/partida.png" width="200" alt="Game in progress"> |
+
+| Victory | Time is up | History |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/vitoria.png" width="200" alt="Victory modal with confetti"> | <img src="docs/screenshots/tempo-esgotado.png" width="200" alt="Time is up modal"> | <img src="docs/screenshots/historico.png" width="200" alt="History with podium"> |
+
 ## About the Project
 
 A memory game with technology themes, where every match crosses two independent axes: the **theme** decides which cards are in play, the **difficulty** decides how much time you get.
