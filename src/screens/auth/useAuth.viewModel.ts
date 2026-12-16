@@ -1,22 +1,21 @@
-import { useAuthStore } from "@/shared/stores/auth.store"
-import { router } from "expo-router"
-import { useState } from "react"
+import { useAuthStore } from '@/shared/stores/auth.store';
+import { router } from 'expo-router';
+import { useState } from 'react';
 
 export const useAuthViewModel = () => {
+  const [userName, setUserName] = useState('');
 
-    const [userName, setUserName] = useState("")
+  const { setAuthenticated } = useAuthStore();
 
-    const { setAuthenticated } = useAuthStore()
+  const handleSubmmit = () => {
+    if (!userName.length) return;
+    setAuthenticated(userName);
+    router.replace('/(private)/home');
+  };
 
-    const handleSubmmit = () => {
-        if (!userName.length) return
-        setAuthenticated(userName)
-        router.replace("/(private)/home")
-    }
-
-    return {
-        userName,
-        setUserName,
-        handleSubmmit
-    }
-}
+  return {
+    userName,
+    setUserName,
+    handleSubmmit,
+  };
+};
