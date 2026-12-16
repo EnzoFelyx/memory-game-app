@@ -1,35 +1,41 @@
-import { useCallback } from "react"
-import { useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated"
+import { useCallback } from 'react';
+import {
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 
 export const useCardSucessAnimation = () => {
+  const scale = useSharedValue(1);
+  const opacity = useSharedValue(1);
 
-    const scale = useSharedValue(1)
-    const opacity = useSharedValue(1)
+  const playSucess = useCallback(() => {
+    scale.set(
+      withSequence(
+        withTiming(1.1, { duration: 300 }),
+        withTiming(1, { duration: 150 }),
+        withDelay(150, withTiming(0.8, { duration: 300 })),
+      ),
+    );
 
-    const playSucess = useCallback(() => {
-        scale.value = withSequence(
-            withTiming(1.1, { duration: 300 }),
-            withTiming(1, { duration: 150 }),
-            withDelay(150, withTiming(0.8, { duration: 300 }))
-        )
+    opacity.set(withDelay(600, withTiming(0, { duration: 300 })));
+  }, [scale, opacity]);
 
-        opacity.value = withDelay(600, withTiming(0, { duration: 300 }))
-    }, [scale, opacity])
+  const resetTimeOut = () => {
+    opacity.set(1);
+    scale.set(1);
+  };
 
-    const resetTimeOut = () => {
-        opacity.value = 1
-        scale.value = 1
-    }
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+    transform: [{ scale: scale.value }],
+  }));
 
-    const animatedStyle = useAnimatedStyle(() => ({
-        opacity: opacity.value,
-        transform: [{ scale: scale.value }]
-    }))
-
-    return {
-        animatedStyle,
-        playSucess,
-        resetTimeOut
-    }
-
-}
+  return {
+    animatedStyle,
+    playSucess,
+    resetTimeOut,
+  };
+};

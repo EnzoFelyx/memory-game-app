@@ -1,1 +1,1 @@
-export type Difficulty = "Fácil" | "Médio" | "Difícil"
+export type Difficulty = 'Fácil' | 'Médio' | 'Difícil';
