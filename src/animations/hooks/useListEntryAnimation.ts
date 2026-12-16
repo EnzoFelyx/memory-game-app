@@ -19,12 +19,11 @@ export const useListEntryAnimation = ({ index, delayPerItem = 150 }: Props) => {
   useEffect(() => {
     const delay = index * delayPerItem;
 
-    translateX.value = withDelay(
-      delay,
-      withTiming(0, { duration: 500, easing: Easing.out(Easing.cubic) }),
+    translateX.set(
+      withDelay(delay, withTiming(0, { duration: 500, easing: Easing.out(Easing.cubic) })),
     );
 
-    opacity.value = withDelay(delay, withTiming(1, { duration: 400 }));
+    opacity.set(withDelay(delay, withTiming(1, { duration: 400 })));
   }, [index, delayPerItem, translateX, opacity]);
 
   const animatedStyle = useAnimatedStyle(() => ({

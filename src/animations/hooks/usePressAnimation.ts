@@ -22,11 +22,11 @@ export const usePressAnimation = ({
   const scale = useSharedValue(1);
 
   const onPressIn = useCallback(() => {
-    scale.value = withSpring(scaleActive, springConfig);
+    scale.set(withSpring(scaleActive, springConfig));
   }, [scale, scaleActive, springConfig]);
 
   const onPressOut = useCallback(() => {
-    scale.value = withSpring(1, springConfig);
+    scale.set(withSpring(1, springConfig));
   }, [scale, springConfig]);
 
   const animatedStyles = useAnimatedStyle(() => ({

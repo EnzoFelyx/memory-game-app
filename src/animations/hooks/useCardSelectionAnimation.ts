@@ -9,11 +9,11 @@ export const useCardSelectionAnimation = () => {
   }));
 
   const onPressIn = () => {
-    scale.value = withSpring(1.1, SPRING_CONFIG.selection);
+    scale.set(withSpring(1.1, SPRING_CONFIG.selection));
   };
 
   const onPressOut = () => {
-    scale.value = withSpring(1, SPRING_CONFIG.selection);
+    scale.set(withSpring(1, SPRING_CONFIG.selection));
   };
 
   return {

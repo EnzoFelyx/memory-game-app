@@ -49,16 +49,18 @@ export const useGameHeaderViewModel = ({ handleGoBack }: Props) => {
   useEffect(() => {
     if (!isCriticalTime) {
       cancelAnimation(scale);
-      scale.value = withTiming(1, { duration: 150 });
+      scale.set(withTiming(1, { duration: 150 }));
       return;
     }
 
-    scale.value = withRepeat(
-      withSequence(withTiming(1.1, { duration: 300 }), withTiming(1, { duration: 300 })),
-      -1,
-      true,
+    scale.set(
+      withRepeat(
+        withSequence(withTiming(1.1, { duration: 300 }), withTiming(1, { duration: 300 })),
+        -1,
+        true,
+      ),
     );
-  }, [isCriticalTime]);
+  }, [isCriticalTime, scale]);
 
   return {
     animatedStyles,

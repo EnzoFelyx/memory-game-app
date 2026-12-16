@@ -6,6 +6,8 @@ export const useCountDownViewModel = ({ handleCountdown, visibleCounting }: Coun
 
   useEffect(() => {
     if (visibleCounting) {
+      // Reinicia o contador a cada nova contagem, antes de o intervalo começar.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCount(3);
       let currentCount = 3;
       const countDown = setInterval(() => {

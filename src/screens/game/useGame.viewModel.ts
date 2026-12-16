@@ -30,8 +30,7 @@ export const useGameViewModel = () => {
 
   const navigation = useNavigation<NativeStackNavigationProp<ParamListBase>>();
 
-  const { entryAnimationType, setShouldAnimate, setEntryAnimationType, shouldAnimate } =
-    useAnimationStore();
+  const { entryAnimationType, setShouldAnimate, setEntryAnimationType } = useAnimationStore();
 
   const {
     initGame,
@@ -126,10 +125,12 @@ export const useGameViewModel = () => {
       .wait(300)
       .then(() => setVisibleCounting(true))
       .run();
-  }, [resetGame, setVisibleCounting, shouldAnimate]);
+  }, [resetGame, setVisibleCounting, setShouldAnimate]);
 
   useEffect(() => {
     if (status === 'finished') {
+      // O status vem da store do jogo (estado externo ao componente), então o efeito é o lugar da sincronização.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowVictory(true);
       if (challenge) {
         addScore({

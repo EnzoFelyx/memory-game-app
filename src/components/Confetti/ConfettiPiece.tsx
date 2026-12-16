@@ -51,11 +51,15 @@ export const ConfettiPiece: FC<Props> = memo(
     const rotateZ = useSharedValue(0);
 
     useEffect(() => {
-      progress.value = withDelay(delay, withTiming(1, { duration, easing: Easing.linear }));
-      rotateZ.value = withDelay(
-        delay,
-        withTiming(360 * rotationSpeed * swingDuration, { duration, easing: Easing.linear }),
+      progress.set(withDelay(delay, withTiming(1, { duration, easing: Easing.linear })));
+      rotateZ.set(
+        withDelay(
+          delay,
+          withTiming(360 * rotationSpeed * swingDuration, { duration, easing: Easing.linear }),
+        ),
       );
+      // A animação roda uma vez, na montagem: as props de cada pedaço não mudam depois.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const animatedStyle = useAnimatedStyle(() => {

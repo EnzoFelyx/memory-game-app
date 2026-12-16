@@ -26,35 +26,39 @@ export const useSwipeToDelete = ({ onDelete }: Props) => {
   // mede a altura real do card em vez de chutar 60
   const onLayout = (e: LayoutChangeEvent) => {
     if (isDeleting.value) return;
-    maxHeight.value = e.nativeEvent.layout.height;
-    itemHeight.value = e.nativeEvent.layout.height;
+    maxHeight.set(e.nativeEvent.layout.height);
+    itemHeight.set(e.nativeEvent.layout.height);
   };
 
   const panGesture = Gesture.Pan()
     .activeOffsetX(-10)
     .onUpdate((e) => {
       if (isDeleting.value) return;
-      translateX.value = Math.min(0, e.translationX);
+      translateX.set(Math.min(0, e.translationX));
     })
     .onEnd((e) => {
       const shouldDelete = translateX.value < DELETE_THRESHOLD || e.velocityX < SPEED_THRESHOLD;
 
       if (!shouldDelete) {
-        translateX.value = withTiming(0, { duration: 200 });
+        translateX.set(withTiming(0, { duration: 200 }));
         return;
       }
 
-      isDeleting.value = true;
+      isDeleting.set(true);
 
       // 1ª fase: o card sai da tela
-      translateX.value = withTiming(-SCREEN_WIDTH, { duration: 250 }, (finished) => {
-        if (!finished) return;
+      translateX.set(
+        withTiming(-SCREEN_WIDTH, { duration: 250 }, (finished) => {
+          if (!finished) return;
 
-        // 2ª fase: só agora a altura colapsa → o próximo card sobe
-        itemHeight.value = withTiming(0, { duration: 250 }, (collapsed) => {
-          if (collapsed) runOnJS(onDelete)();
-        });
-      });
+          // 2ª fase: só agora a altura colapsa → o próximo card sobe
+          itemHeight.set(
+            withTiming(0, { duration: 250 }, (collapsed) => {
+              if (collapsed) runOnJS(onDelete)();
+            }),
+          );
+        }),
+      );
     });
 
   const containerAnimatedStyle = useAnimatedStyle(() => ({

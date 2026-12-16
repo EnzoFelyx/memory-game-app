@@ -19,26 +19,29 @@ export const useCardTimeoutAnimation = () => {
 
     const randomRotation = (Math.random() - 0.5) * 60;
 
-    translateY.value = withDelay(
-      delay,
-      withTiming(800, { duration: config.duration, easing: Easing.in(Easing.cubic) }),
+    translateY.set(
+      withDelay(
+        delay,
+        withTiming(800, { duration: config.duration, easing: Easing.in(Easing.cubic) }),
+      ),
     );
 
-    rotation.value = withDelay(
-      delay,
-      withTiming(randomRotation, { duration: config.rotation, easing: Easing.out(Easing.ease) }),
+    rotation.set(
+      withDelay(
+        delay,
+        withTiming(randomRotation, { duration: config.rotation, easing: Easing.out(Easing.ease) }),
+      ),
     );
 
-    opacity.value = withDelay(
-      delay + config.opacityDelay,
-      withTiming(0, { duration: config.opacityDuration }),
+    opacity.set(
+      withDelay(delay + config.opacityDelay, withTiming(0, { duration: config.opacityDuration })),
     );
   };
 
   const resetTrigger = () => {
-    translateY.value = 0;
-    rotation.value = 0;
-    opacity.value = 1;
+    translateY.set(0);
+    rotation.set(0);
+    opacity.set(1);
   };
 
   const animatedStyle = useAnimatedStyle(() => ({

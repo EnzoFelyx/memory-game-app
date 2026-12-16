@@ -11,14 +11,8 @@ export const useNumberAnimation = (value: number | string) => {
   const opacity = useSharedValue(1);
 
   useEffect(() => {
-    scale.value = withSequence(
-      withTiming(1.05, { duration: 150 }),
-      withTiming(1, { duration: 150 }),
-    );
-    opacity.value = withSequence(
-      withTiming(0.8, { duration: 150 }),
-      withTiming(1, { duration: 150 }),
-    );
+    scale.set(withSequence(withTiming(1.05, { duration: 150 }), withTiming(1, { duration: 150 })));
+    opacity.set(withSequence(withTiming(0.8, { duration: 150 }), withTiming(1, { duration: 150 })));
   }, [opacity, scale, value]);
 
   const animatedStyle = useAnimatedStyle(() => ({

@@ -59,9 +59,11 @@ export const useGameCardViewModel = ({ card, index }: Props) => {
   }));
 
   useEffect(() => {
-    rotation.value = withSpring(card.isFlipped ? 180 : 0, {
-      duration: 600,
-    });
+    rotation.set(
+      withSpring(card.isFlipped ? 180 : 0, {
+        duration: 600,
+      }),
+    );
   }, [card.isFlipped, rotation]);
 
   useEffect(() => {

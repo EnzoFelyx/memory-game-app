@@ -13,11 +13,11 @@ export const useModalAnimation = ({ isVisible }: Props) => {
 
   useEffect(() => {
     if (isVisible) {
-      translateY.value = withSpring(0, SPRING_CONFIG.modal);
-      opacity.value = withSpring(1, SPRING_CONFIG.modal);
+      translateY.set(withSpring(0, SPRING_CONFIG.modal));
+      opacity.set(withSpring(1, SPRING_CONFIG.modal));
     } else {
-      translateY.value = -1000;
-      opacity.value = 0;
+      translateY.set(-1000);
+      opacity.set(0);
     }
   }, [isVisible, translateY, opacity]);
 
@@ -41,12 +41,14 @@ export const useModalAnimation = ({ isVisible }: Props) => {
 
       const exitDuration = 300;
 
-      translateY.value = withSpring(1000, { duration: exitDuration });
-      opacity.value = withTiming(0, { duration: exitDuration }, (finished) => {
-        if (finished) {
-          runOnJS(executeCallBack)();
-        }
-      });
+      translateY.set(withSpring(1000, { duration: exitDuration }));
+      opacity.set(
+        withTiming(0, { duration: exitDuration }, (finished) => {
+          if (finished) {
+            runOnJS(executeCallBack)();
+          }
+        }),
+      );
     },
     [executeCallBack, opacity, translateY],
   );

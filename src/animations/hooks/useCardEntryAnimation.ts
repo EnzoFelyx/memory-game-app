@@ -29,11 +29,11 @@ export const useCardEntryAnimation = ({ cardIndex }: Props) => {
 
   useEffect(() => {
     if (!shouldAnimate) {
-      opacity.value = 0;
-      scale.value = 1.2;
-      translateX.value = 0;
-      translateY.value = 0;
-      rotation.value = 0;
+      opacity.set(0);
+      scale.set(1.2);
+      translateX.set(0);
+      translateY.set(0);
+      rotation.set(0);
 
       return;
     }
@@ -42,31 +42,35 @@ export const useCardEntryAnimation = ({ cardIndex }: Props) => {
       const delay = cardIndex * config.delayBetweenCards;
 
       if (entryAnimationType === 'throw') {
-        translateX.value = ENTRY_ANIMATION_START_POSITIONS.throw.x;
-        translateY.value = ENTRY_ANIMATION_START_POSITIONS.throw.y;
-        rotation.value = -30;
+        translateX.set(ENTRY_ANIMATION_START_POSITIONS.throw.x);
+        translateY.set(ENTRY_ANIMATION_START_POSITIONS.throw.y);
+        rotation.set(-30);
 
-        translateX.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow));
-        translateY.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow));
-        rotation.value = withDelay(delay, withSpring(0, SPRING_CONFIG.entryDeck));
+        translateX.set(withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow)));
+        translateY.set(withDelay(delay, withSpring(0, SPRING_CONFIG.entryThrow)));
+        rotation.set(withDelay(delay, withSpring(0, SPRING_CONFIG.entryDeck)));
       }
 
       if (entryAnimationType === 'deck') {
-        translateX.value = ENTRY_ANIMATION_START_POSITIONS.deck.x;
-        translateY.value = ENTRY_ANIMATION_START_POSITIONS.deck.y;
+        translateX.set(ENTRY_ANIMATION_START_POSITIONS.deck.x);
+        translateY.set(ENTRY_ANIMATION_START_POSITIONS.deck.y);
 
-        translateX.value = withDelay(
-          delay,
-          withTiming(0, { duration: config.duration, easing: ANIMATION_EASING.entry }),
+        translateX.set(
+          withDelay(
+            delay,
+            withTiming(0, { duration: config.duration, easing: ANIMATION_EASING.entry }),
+          ),
         );
-        translateY.value = withDelay(
-          delay,
-          withTiming(0, { duration: config.duration, easing: ANIMATION_EASING.entry }),
+        translateY.set(
+          withDelay(
+            delay,
+            withTiming(0, { duration: config.duration, easing: ANIMATION_EASING.entry }),
+          ),
         );
       }
 
-      opacity.value = withDelay(delay, withTiming(1, { duration: 150 }));
-      scale.value = withDelay(delay, withSpring(1, SPRING_CONFIG.entryScale));
+      opacity.set(withDelay(delay, withTiming(1, { duration: 150 })));
+      scale.set(withDelay(delay, withSpring(1, SPRING_CONFIG.entryScale)));
     }
   }, [
     shouldAnimate,

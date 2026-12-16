@@ -17,11 +17,11 @@ export const useInputAnimation = ({ springConfig = SPRING_CONFIG.press }: Props 
   const focus = useSharedValue(0);
 
   const onFocus = useCallback(() => {
-    focus.value = withSpring(1, springConfig);
+    focus.set(withSpring(1, springConfig));
   }, [focus, springConfig]);
 
   const onBlur = useCallback(() => {
-    focus.value = withSpring(0, springConfig);
+    focus.set(withSpring(0, springConfig));
   }, [focus, springConfig]);
 
   const animatedStyle = useAnimatedStyle(() => {
