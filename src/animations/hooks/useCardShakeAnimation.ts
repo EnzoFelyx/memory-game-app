@@ -17,29 +17,33 @@ export const useCardShakeAnimation = () => {
   const shakeCards = useCallback(() => {
     const duration = MISS_MATCH_TIMINGS.shakeStep;
 
-    translateX.value = withSequence(
-      withTiming(SHAKE_DISTANCE, { duration }),
-      withRepeat(
-        withSequence(
-          withTiming(-SHAKE_DISTANCE, { duration }),
-          withTiming(SHAKE_DISTANCE, { duration }),
+    translateX.set(
+      withSequence(
+        withTiming(SHAKE_DISTANCE, { duration }),
+        withRepeat(
+          withSequence(
+            withTiming(-SHAKE_DISTANCE, { duration }),
+            withTiming(SHAKE_DISTANCE, { duration }),
+          ),
+          MISS_MATCH_TIMINGS.shakeCycles,
+          false,
         ),
-        MISS_MATCH_TIMINGS.shakeCycles,
-        false,
+        withTiming(0, { duration }),
       ),
-      withTiming(0, { duration }),
     );
 
-    rotation.value = withSequence(
-      withTiming(5, { duration: 50 }),
-      withRepeat(
-        withSequence(withTiming(-5, { duration: 50 }), withTiming(5, { duration: 50 })),
-        3,
-        false,
+    rotation.set(
+      withSequence(
+        withTiming(5, { duration: 50 }),
+        withRepeat(
+          withSequence(withTiming(-5, { duration: 50 }), withTiming(5, { duration: 50 })),
+          3,
+          false,
+        ),
+        withTiming(0, { duration: 50 }),
       ),
-      withTiming(0, { duration: 50 }),
     );
-  }, [translateX]);
+  }, [translateX, rotation]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: translateX.value }, { rotate: `${rotation.value}deg` }],

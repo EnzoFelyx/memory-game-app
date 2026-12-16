@@ -28,11 +28,13 @@ export const useDiffSelectionsViewModel = ({
 
   useEffect(() => {
     const newIndex = difficulties.indexOf(selectedDiff);
-    translateX.value = withSpring(newIndex * 100, {
-      damping: 65,
-      stiffness: 400,
-    });
-  }, [selectedDiff, difficulties, translateX]);
+    translateX.set(
+      withSpring(newIndex * 100, {
+        damping: 65,
+        stiffness: 400,
+      }),
+    );
+  }, [selectedDiff, translateX]);
 
   const animatedIndicatorStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: `${translateX.value}%` }],
