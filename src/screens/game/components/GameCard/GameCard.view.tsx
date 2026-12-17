@@ -98,8 +98,8 @@ const styles = StyleSheet.create({
     height: '50%',
   },
   cardImage: {
-    height: 36,
-    width: 36,
+    height: 64,
+    width: 64,
     borderRadius: 8,
   },
   cardText: {

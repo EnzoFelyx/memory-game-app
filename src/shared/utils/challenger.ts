@@ -46,6 +46,20 @@ export interface GameResult {
 
 export const challengeTheme: ChallengeTheme[] = [
   {
+    id: 'sophi',
+    title: 'Mini game da sophii ❤️',
+    cards: [
+      { name: 'V', image: require('@/assets/images/v.png') },
+      { name: 'Rap Monster', image: require('@/assets/images/rapmonster.png') },
+      { name: 'J-Hope', image: require('@/assets/images/jhope.png') },
+      { name: 'Suga', image: require('@/assets/images/suga.png') },
+      { name: 'Jimin', image: require('@/assets/images/jimin.png') },
+      { name: 'Jung Kook', image: require('@/assets/images/jungkook.png') },
+    ],
+    gradient: gradients.lilacDark as [string, string],
+    arrowColor: colors.accent.pink,
+  },
+  {
     id: 'linguagens',
     title: 'Linguagens de Programação',
     cards: [

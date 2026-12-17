@@ -11,6 +11,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Testes com Jest para as regras do jogo (`GameService`), a geração de cartas (`CardsService`) e o helper de sequência.
 - CI no GitHub Actions rodando lint, formatação, typecheck e testes a cada PR e push na `main`.
 - Licença MIT.
+- Tema de desafio com os integrantes do BTS, com a cor `accent.pink` e o gradiente `lilacDark` (c2eaef6).
 
 ### Alterado
 
@@ -23,3 +24,4 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - O app fechava ao abrir no iOS 27 quando compilado com o Xcode 27. O iOS mínimo continua 16.4 (586ab41).
 - Arrays de dependência de hooks incompletos apontados pelo ESLint.
+- Texto e imagem da carta ficavam borrados com ela parada: a face em repouso deixa de ter transform 3D (c2eaef6).
