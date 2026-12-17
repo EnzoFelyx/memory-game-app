@@ -13,6 +13,7 @@ export const colors = {
   accent: {
     purple: '#6121EB',
     lightPurple: '#C27CFB',
+    pink: '#FF7AC8',
     blue: '#7DAFFF',
     cyan: '#55EAE1',
     green: '#32D74B',
@@ -45,4 +46,5 @@ export const gradients = {
   cyanDark: ['#11212B', '#12122B'],
   blueDark: ['#212847', '#12122B'],
   purpleDark: ['#271C3D', '#12122B'],
+  lilacDark: ['#2D2043', '#12122B'],
 } as const;

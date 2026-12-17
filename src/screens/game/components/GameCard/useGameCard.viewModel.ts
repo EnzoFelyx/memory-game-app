@@ -6,7 +6,7 @@ import { useCardTimeoutAnimation } from '@/animations/hooks/useCardTimeoutAnimat
 import { useGameStore } from '@/shared/stores/game.store';
 import { StoreCard } from '@/shared/utils/challenger';
 import { useEffect } from 'react';
-import { interpolate, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 interface Props {
   card: StoreCard;
@@ -36,27 +36,42 @@ export const useGameCardViewModel = ({ card, index }: Props) => {
 
   const rotation = useSharedValue(card.isFlipped ? 180 : 0);
 
-  const frontAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        perspective: 1000,
-      },
-      {
-        rotateY: `${interpolate(rotation.value, [0, 180], [0, 180])}deg`,
-      },
-    ],
-  }));
+  // enquanto a carta gira precisamos da perspectiva 3D, mas deixá-la na face
+  // parada faz a plataforma rasterizar a camada e borra texto e imagem;
+  // por isso a face em repouso volta a ficar sem transform
+  const frontAnimatedStyle = useAnimatedStyle(() => {
+    if (rotation.value === 0) {
+      return { transform: [] };
+    }
 
-  const backAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        perspective: 1000,
-      },
-      {
-        rotateY: `${interpolate(rotation.value, [0, 180], [180, 360])}deg`,
-      },
-    ],
-  }));
+    return {
+      transform: [
+        {
+          perspective: 1000,
+        },
+        {
+          rotateY: `${rotation.value}deg`,
+        },
+      ],
+    };
+  });
+
+  const backAnimatedStyle = useAnimatedStyle(() => {
+    if (rotation.value === 180) {
+      return { transform: [] };
+    }
+
+    return {
+      transform: [
+        {
+          perspective: 1000,
+        },
+        {
+          rotateY: `${rotation.value + 180}deg`,
+        },
+      ],
+    };
+  });
 
   useEffect(() => {
     rotation.set(
