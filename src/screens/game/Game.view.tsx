@@ -32,7 +32,7 @@ export const GameView: FC<ReturnType<typeof useGameViewModel>> = ({
       <GameHeader handleGoBack={handleOpenExitModal} />
       <View style={styles.info}>
         <Text style={styles.title}>{selectedTheme?.title}</Text>
-        <Text style={styles.subTitle}>Encontre todos os pares dos integrantes do BTSr!</Text>
+        <Text style={styles.subTitle}>Encontre todos os pares dos integrantes do BTS!</Text>
         <CardGrid />
       </View>
 
