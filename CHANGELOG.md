@@ -15,6 +15,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Alterado
 
 - Expo SDK 58 (React Native 0.88.2), com o app gerado no ciclo de vida UIScene, e Jest 30 (586ab41).
+- Dependências do Expo alinhadas às versões de patch esperadas pelo SDK 58 (`expo`, `expo-blur`, `expo-router`, `react-native-worklets` e `jest-expo`) (71194f2).
 - Código formatado com o Prettier.
 - Shared values do Reanimated passam a ser escritos com `set()` em vez da propriedade `value`, como pede a regra do React Compiler.
 
