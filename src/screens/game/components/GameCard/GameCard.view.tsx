@@ -44,7 +44,11 @@ export const GameCardView: FC<ReturnType<typeof useGameCardViewModel>> = ({
               end={{ x: 1, y: 0 }}
               colors={gradients.card}
             >
-              <Image source={require('@/assets/Logo-Transparent.png')} style={styles.logo} />
+              <Image
+                source={require('@/assets/Logo-Transparent.png')}
+                style={styles.logo}
+                resizeMode="contain"
+              />
             </LinearGradient>
           </Animated.View>
 
