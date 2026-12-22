@@ -12,7 +12,7 @@ export const DiffSelectionsView: FC<ReturnType<typeof useDiffSelectionsViewModel
   selectedDiff,
   setSelectedDiff,
   animatedIndicatorStyle,
-  diffConfig,
+  timeLimitLabel,
   diffColor,
   timeAnimatedStyle,
 }) => {
@@ -22,7 +22,7 @@ export const DiffSelectionsView: FC<ReturnType<typeof useDiffSelectionsViewModel
         <Text>Dificuldade</Text>
         <Animated.View style={[styles.timeIndicator, timeAnimatedStyle]}>
           <MaterialCommunityIcons name="clock-outline" color={diffColor} size={16} />
-          <Text>{diffConfig.estimedTime}</Text>
+          <Text>{timeLimitLabel}</Text>
         </Animated.View>
       </View>
 
