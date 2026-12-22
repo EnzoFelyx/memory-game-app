@@ -543,7 +543,13 @@ src/
 
 ## Próximos Passos
 
-Lacunas conhecidas, na ordem em que pretendo resolvê-las:
+São objetivos de longo prazo: este é um projeto de demonstração, e é para cá que eu o levaria.
+
+- **Qualquer assunto vira jogo** — a pessoa escreve um tema ou fotografa a matéria da prova, e a IA cria os pares de cartas.
+- **Duelo ao vivo** — dois jogadores no mesmo tabuleiro, em tempo real, com ranking e temporadas.
+- **Tabuleiro que conhece você** — o jogo aprende quais pares você esquece, traz cada um de volta na hora certa e mostra a evolução da sua memória ao longo dos meses.
+
+### Lacunas conhecidas
 
 - **Testes de componentes** — as regras do jogo (`GameService`, `CardsService`) já têm testes unitários; o próximo passo é cobrir os viewmodels e as telas com a Testing Library.
 - **Compor os transforms do `GameCard`** num único `useAnimatedStyle`, resolvendo o trade-off descrito acima.
