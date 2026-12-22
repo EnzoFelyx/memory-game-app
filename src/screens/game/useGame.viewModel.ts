@@ -90,7 +90,6 @@ export const useGameViewModel = () => {
         title: selectedTheme?.title || '',
         cards: selectedTheme?.cards || [],
         difficulty,
-        estimedTime: diffConfigs[difficulty].estimedTime,
         timeLimit: diffConfigs[difficulty].timeLimit,
       });
 

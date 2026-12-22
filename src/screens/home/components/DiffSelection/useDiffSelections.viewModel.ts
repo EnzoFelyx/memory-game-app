@@ -16,11 +16,11 @@ export const useDiffSelectionsViewModel = ({
   selectedDiff,
   setSelectedDiff,
 }: DiffSelectionsViewModelProps) => {
-  const diffConfig = diffConfigs[selectedDiff];
+  const timeLimitLabel = `${diffConfigs[selectedDiff].timeLimit} sec`;
 
   const diffColor = getDiffColor(selectedDiff);
 
-  const { animatedStyle: timeAnimatedStyle } = useNumberAnimation(diffConfig.estimedTime);
+  const { animatedStyle: timeAnimatedStyle } = useNumberAnimation(timeLimitLabel);
 
   const selectedIndex = difficulties.indexOf(selectedDiff);
 
@@ -45,7 +45,7 @@ export const useDiffSelectionsViewModel = ({
     selectedDiff,
     setSelectedDiff,
     animatedIndicatorStyle,
-    diffConfig,
+    timeLimitLabel,
     diffColor,
     timeAnimatedStyle,
   };

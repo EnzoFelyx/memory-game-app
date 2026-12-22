@@ -21,7 +21,6 @@ export interface Challenge {
   id: string;
   title: string;
   difficulty: Difficulty;
-  estimedTime: string;
   timeLimit: number;
   cards: CardItem[];
   gradient?: [string, string];
@@ -127,23 +126,19 @@ export interface StoreCard extends CardItem {
 export interface DiffConfig {
   diff: Difficulty;
   timeLimit: number;
-  estimedTime: string;
 }
 
 export const diffConfigs: Record<Difficulty, DiffConfig> = {
   Fácil: {
     diff: 'Fácil',
     timeLimit: 60,
-    estimedTime: '45 sec',
   },
   Médio: {
     diff: 'Médio',
     timeLimit: 30,
-    estimedTime: '20 sec',
   },
   Difícil: {
     diff: 'Difícil',
     timeLimit: 15,
-    estimedTime: '10 sec',
   },
 };
