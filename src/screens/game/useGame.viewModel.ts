@@ -8,11 +8,11 @@ import { Difficulty } from '@/shared/interfaces/difficulty';
 import { useGameStore } from '@/shared/stores/game.store';
 import { useRankingStore } from '@/shared/stores/ranking.store';
 import { challengeTheme, diffConfigs } from '@/shared/utils/challenger';
-import { createSequence } from '@/shared/utils/sequence';
+import { createSequence, Sequence } from '@/shared/utils/sequence';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import type { NativeStackNavigationProp } from 'expo-router/native-stack';
 import { ParamListBase, usePreventRemove } from 'expo-router/react-navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export const useGameViewModel = () => {
   const [visibleModal, setVisibleModal] = useState(false);
@@ -51,20 +51,29 @@ export const useGameViewModel = () => {
 
   const selectedTheme = challengeTheme.find(({ id }) => id === themeId);
 
+  const sequenceRef = useRef<Sequence | null>(null);
+
+  // só uma sequência fica ativa por vez: iniciar outra descarta os passos pendentes da anterior
+  const runSequence = useCallback((sequence: Sequence) => {
+    sequenceRef.current?.cancel();
+    sequenceRef.current = sequence.run();
+  }, []);
+
   const handleCountdown = useCallback(() => {
     setVisibleCounting(false);
     setShouldAnimate(true);
 
     const totalAnimationTime = getEntryAnimationDuration(cards.length, entryAnimationType);
 
-    createSequence()
-      .wait(totalAnimationTime + 150)
-      .then(previewAllCards)
-      .wait(2000)
-      .then(hideAllCards)
-      .wait(300)
-      .then(startGame)
-      .run();
+    runSequence(
+      createSequence()
+        .wait(totalAnimationTime + 150)
+        .then(previewAllCards)
+        .wait(2000)
+        .then(hideAllCards)
+        .wait(300)
+        .then(startGame),
+    );
   }, [
     previewAllCards,
     hideAllCards,
@@ -72,6 +81,7 @@ export const useGameViewModel = () => {
     cards.length,
     entryAnimationType,
     setShouldAnimate,
+    runSequence,
   ]);
 
   useEffect(() => {
@@ -93,13 +103,16 @@ export const useGameViewModel = () => {
         timeLimit: diffConfigs[difficulty].timeLimit,
       });
 
-      createSequence()
-        .wait(500)
-        .then(() => setVisibleCounting(true))
-        .run();
+      runSequence(
+        createSequence()
+          .wait(500)
+          .then(() => setVisibleCounting(true)),
+      );
     }
 
     return () => {
+      // sem isto a contagem abandonada iniciaria a partida seguinte antes da hora
+      sequenceRef.current?.cancel();
       clearGame(); // limpa ao sair da tela
       setShouldAnimate(false);
     };
@@ -112,6 +125,7 @@ export const useGameViewModel = () => {
     selectedTheme?.cards,
     selectedTheme?.title,
     themeId,
+    runSequence,
   ]);
 
   const handleTryAgain = useCallback(() => {
@@ -120,11 +134,12 @@ export const useGameViewModel = () => {
     setShouldAnimate(false);
     resetGame();
 
-    createSequence()
-      .wait(300)
-      .then(() => setVisibleCounting(true))
-      .run();
-  }, [resetGame, setVisibleCounting, setShouldAnimate]);
+    runSequence(
+      createSequence()
+        .wait(300)
+        .then(() => setVisibleCounting(true)),
+    );
+  }, [resetGame, setVisibleCounting, setShouldAnimate, runSequence]);
 
   useEffect(() => {
     if (status === 'finished') {
@@ -140,20 +155,22 @@ export const useGameViewModel = () => {
       }
     }
     if (status === 'timeout') {
-      createSequence()
-        .wait(getFallAnimationDuration())
-        .then(() => setVisibleModal(true))
-        .run();
+      runSequence(
+        createSequence()
+          .wait(getFallAnimationDuration())
+          .then(() => setVisibleModal(true)),
+      );
     }
-  }, [status, challenge, addScore, timeElapsed]);
+  }, [status, challenge, addScore, timeElapsed, runSequence]);
 
   const handleExit = () => {
     clearGame();
     setVisibleModal(false);
-    createSequence()
-      .wait(200)
-      .then(() => router.replace('/(private)/home'))
-      .run();
+    runSequence(
+      createSequence()
+        .wait(200)
+        .then(() => router.replace('/(private)/home')),
+    );
   };
 
   const handleOpenExitModal = useCallback(() => {

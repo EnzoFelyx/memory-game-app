@@ -5,6 +5,7 @@ type SequenceStep = {
 
 export const createSequence = () => {
   const steps: SequenceStep[] = [];
+  const timers: ReturnType<typeof setTimeout>[] = [];
   let accumulatedDelay = 0;
 
   const builder = {
@@ -22,11 +23,18 @@ export const createSequence = () => {
       steps.forEach((step) => {
         totalDelay += step.delay;
         const delay = totalDelay;
-        setTimeout(() => step.action(), delay);
+        timers.push(setTimeout(() => step.action(), delay));
       });
       return builder;
+    },
+    // descarta os passos que ainda não rodaram
+    cancel() {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
     },
   };
 
   return builder;
 };
+
+export type Sequence = ReturnType<typeof createSequence>;
