@@ -19,6 +19,12 @@ import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthViewModel } from './useAuth.viewModel';
 
+const isWeb = Platform.OS === 'web';
+
+// No navegador, o clique no campo também chega à tela, e fechar o teclado tiraria o foco do campo na hora.
+// Lá o próprio navegador já tira o foco quando o clique é fora.
+const dismissKeyboard = isWeb ? undefined : Keyboard.dismiss;
+
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
@@ -32,7 +38,7 @@ export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
 
   return (
     // accessible={false}: sem isso o toque que fecha o teclado vira um elemento só e esconde o campo e o botão do leitor de tela
-    <TouchableWithoutFeedback accessible={false} style={{ flex: 1 }} onPress={Keyboard.dismiss}>
+    <TouchableWithoutFeedback accessible={false} style={{ flex: 1 }} onPress={dismissKeyboard}>
       <SafeAreaView style={styles.container}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -61,6 +67,8 @@ export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
                 autoCapitalize="words"
                 returnKeyType="done"
                 onChangeText={setUserName}
+                // no computador, a pessoa espera entrar com o Enter
+                onSubmitEditing={isWeb ? handleSubmmit : undefined}
                 textAlign={'center'}
                 placeholderTextColor={colors.grayscale.gray300}
                 onFocus={animatedTextInputAnimation.onFocus}
@@ -149,6 +157,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonGlow: {
+    // no navegador, a sombra segue a borda desta View: sem o raio, os cantos do botão ficam pretos
+    borderRadius: 50,
     shadowColor: colors.accent.purple,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.8,

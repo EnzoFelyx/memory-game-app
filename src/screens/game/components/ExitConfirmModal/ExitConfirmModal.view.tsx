@@ -1,6 +1,6 @@
 import { Text } from '@/components/Text';
 import { colors } from '@/styles/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { BlurView } from 'expo-blur';
 import { FC } from 'react';
 import { Modal, Pressable, StyleSheet } from 'react-native';
