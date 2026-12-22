@@ -22,6 +22,7 @@ import { useAuthViewModel } from './useAuth.viewModel';
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
+  canSubmit,
   handleSubmmit,
   setUserName,
   userName,
@@ -30,7 +31,8 @@ export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
   const animatedTextInputAnimation = useInputAnimation();
 
   return (
-    <TouchableWithoutFeedback style={{ flex: 1 }} onPress={Keyboard.dismiss}>
+    // accessible={false}: sem isso o toque que fecha o teclado vira um elemento só e esconde o campo e o botão do leitor de tela
+    <TouchableWithoutFeedback accessible={false} style={{ flex: 1 }} onPress={Keyboard.dismiss}>
       <SafeAreaView style={styles.container}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -54,6 +56,7 @@ export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
             <View style={styles.formContainer}>
               <AnimatedTextInput
                 style={[styles.input, animatedTextInputAnimation.animatedStyle]}
+                accessibilityLabel="Seu nome"
                 placeholder="Digite seu nome"
                 autoCapitalize="words"
                 returnKeyType="done"
@@ -74,6 +77,9 @@ export const LoginView: FC<ReturnType<typeof useAuthViewModel>> = ({
                     style={styles.buttonGradient}
                   >
                     <TouchableOpacity
+                      accessibilityRole="button"
+                      accessibilityLabel="Entrar"
+                      accessibilityState={{ disabled: !canSubmit }}
                       onPressIn={handleSubmitPressAnimation.onPressIn}
                       onPressOut={handleSubmitPressAnimation.onPressOut}
                       onPress={handleSubmmit}
