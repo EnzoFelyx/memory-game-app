@@ -1,7 +1,7 @@
 import { Text } from '@/components/Text';
 import { DiffIcon } from '@/screens/home/components/DiffSelection/DiffIcon';
 import { colors } from '@/styles/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { FC } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useMatchCardViewModel } from './useMatchCard.viewModel';

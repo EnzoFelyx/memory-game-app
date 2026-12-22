@@ -1,7 +1,7 @@
 import { useListEntryAnimation } from '@/animations/hooks/useListEntryAnimation';
 import { useSwipeToDelete } from '@/animations/hooks/useSwipeToDelete';
 import { colors } from '@/styles/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { FC } from 'react';
 import { StyleSheet } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';

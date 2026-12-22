@@ -2,7 +2,7 @@ import { usePressAnimation } from '@/animations/hooks/usePressAnimation';
 import { Text } from '@/components/Text';
 import { ChallengeTheme } from '@/shared/utils/challenger';
 import { colors } from '@/styles/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FC } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';

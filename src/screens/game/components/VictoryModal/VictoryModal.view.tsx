@@ -1,7 +1,7 @@
 import { ConfettiEffect } from '@/components/ConfettiEffect';
 import { Text } from '@/components/Text';
 import { colors, gradients } from '@/styles/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FC } from 'react';

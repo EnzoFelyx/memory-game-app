@@ -2,7 +2,7 @@ import { usePressAnimation } from '@/animations/hooks/usePressAnimation';
 import { Text } from '@/components/Text';
 import { useAuthStore } from '@/shared/stores/auth.store';
 import { colors } from '@/styles/colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
