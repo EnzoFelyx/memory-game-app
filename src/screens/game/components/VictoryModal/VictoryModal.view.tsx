@@ -132,6 +132,8 @@ const style = StyleSheet.create({
     color: colors.accent.lightPurple,
   },
   buttonGlow: {
+    // no navegador, a sombra segue a borda desta View: sem o raio, os cantos do botão ficam pretos
+    borderRadius: 50,
     shadowColor: colors.accent.purple,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.8,
