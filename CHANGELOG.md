@@ -22,6 +22,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- Sair da partida durante a entrada ou o preview das cartas agora cancela o início dela. Antes, a partida seguinte começava com o relógio já andando ou abria com o aviso de tempo esgotado (5096d51).
 - O tempo mostrado na escolha de dificuldade agora é o da partida: 60, 30 e 15 segundos. Antes aparecia 45, 20 e 10, num texto separado do limite real (cbb7aab).
 - O app fechava ao abrir no iOS 27 quando compilado com o Xcode 27. O iOS mínimo continua 16.4 (586ab41).
 - Arrays de dependência de hooks incompletos apontados pelo ESLint.
