@@ -543,7 +543,13 @@ src/
 
 ## Roadmap
 
-Known gaps, in the order I intend to close them:
+These are long-term goals: this is a demo project, and this is where I would take it.
+
+- **Any subject becomes a game** — you type a topic or take a photo of your study notes, and AI creates the card pairs.
+- **Live duels** — two players on the same board, in real time, with rankings and seasons.
+- **A board that knows you** — the game learns which pairs you forget, brings each one back at the right time and shows how your memory evolves over the months.
+
+### Known gaps
 
 - **Component tests** — the game rules (`GameService`, `CardsService`) already have unit tests; the next step is covering the viewmodels and screens with Testing Library.
 - **Compose the `GameCard` transforms** into a single `useAnimatedStyle`, resolving the trade-off described above.
