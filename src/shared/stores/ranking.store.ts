@@ -17,6 +17,9 @@ interface RankingStore {
   deleteScore: (id: string) => void;
 }
 
+// desafio que saiu do jogo; o placar salvo só guarda o título do tema
+const REMOVED_CATEGORY = 'Mini game da sophii ❤️';
+
 const difficultyWeight: Record<Difficulty, number> = {
   Difícil: 3,
   Médio: 2,
@@ -54,6 +57,15 @@ export const useRankingStore = create<RankingStore>()(
     {
       name: '@memory-game:scores',
       storage: createJSONStorage(() => AsyncStorage),
+      version: 1,
+      migrate: (persistedState) => {
+        const state = persistedState as RankingStore;
+
+        return {
+          ...state,
+          scores: state.scores.filter(({ category }) => category !== REMOVED_CATEGORY),
+        };
+      },
     },
   ),
 );

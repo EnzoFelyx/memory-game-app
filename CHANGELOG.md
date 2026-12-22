@@ -20,8 +20,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Código formatado com o Prettier.
 - Shared values do Reanimated passam a ser escritos com `set()` em vez da propriedade `value`, como pede a regra do React Compiler.
 
+### Removido
+
+- Tema de desafio dos integrantes do BTS, com as imagens, a cor `accent.pink` e o gradiente `lilacDark`. O subtítulo da partida volta a ser "Encontre todos os pares dentro do tempo!", e as partidas desse tema salvas no aparelho saem do ranking (6a1e8d0).
+
 ### Corrigido
 
+- Logos que não são quadrados, como os do React Native e do Jenkins, aparecem inteiros nas cartas (6454e10).
 - Sair da partida durante a entrada ou o preview das cartas agora cancela o início dela. Antes, a partida seguinte começava com o relógio já andando ou abria com o aviso de tempo esgotado (5096d51).
 - O tempo mostrado na escolha de dificuldade agora é o da partida: 60, 30 e 15 segundos. Antes aparecia 45, 20 e 10, num texto separado do limite real (cbb7aab).
 - O app fechava ao abrir no iOS 27 quando compilado com o Xcode 27. O iOS mínimo continua 16.4 (586ab41).
