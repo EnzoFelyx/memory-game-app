@@ -26,6 +26,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- A hora e os ícones da barra de status ficam claros em todas as telas. Antes, com o sistema no modo claro, apareciam em preto sobre o fundo escuro. O app passa a se declarar sempre escuro (`userInterfaceStyle`), o que exige um build novo (db8e5f8).
 - Logos que não são quadrados, como os do React Native e do Jenkins, aparecem inteiros nas cartas (6454e10).
 - Sair da partida durante a entrada ou o preview das cartas agora cancela o início dela. Antes, a partida seguinte começava com o relógio já andando ou abria com o aviso de tempo esgotado (5096d51).
 - O tempo mostrado na escolha de dificuldade agora é o da partida: 60, 30 e 15 segundos. Antes aparecia 45, 20 e 10, num texto separado do limite real (cbb7aab).

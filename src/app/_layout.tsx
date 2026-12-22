@@ -11,6 +11,7 @@ import { Baloo2_700Bold } from '@expo-google-fonts/baloo-2/700Bold';
 import { Baloo2_800ExtraBold } from '@expo-google-fonts/baloo-2/800ExtraBold';
 import { useFonts } from '@expo-google-fonts/baloo-2/useFonts';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -48,6 +49,8 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.grayscale.gray700 }}>
+      {/* no iOS as telas do react-native-screens ignoram este estilo e seguem o userInterfaceStyle do app.json */}
+      <StatusBar style="light" />
       <ThemeProvider value={theme}>
         <Stack
           screenOptions={{
