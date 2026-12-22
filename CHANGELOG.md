@@ -29,6 +29,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- O destaque da dificuldade escolhida não passa mais da borda quando "Difícil" está selecionado (88c8b2a).
+- No navegador, a tela de vitória não mostra mais uma faixa escura embaixo do botão "Jogar novamente" (c0c40de).
+- O logo no verso das cartas aparece inteiro em telas estreitas, como a do iPhone SE (8665474).
 - No navegador, clicar no campo de nome do login deixa digitar. Antes, o clique também fechava o teclado e tirava o foco do campo na hora (09b9935).
 - No navegador, os botões com brilho (Entrar e Jogar novamente) não mostram mais cantos pretos (09b9935).
 - No login, o campo de nome e o botão Entrar são elementos separados para o leitor de tela, cada um com o seu rótulo. Antes, a tela inteira era lida como um bloco só e não dava para usar nenhum dos dois com o VoiceOver (7480219).
