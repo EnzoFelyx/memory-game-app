@@ -558,9 +558,9 @@ The typeface is [Baloo 2](https://fonts.google.com/specimen/Baloo+2), distribute
 
 ## Author
 
-**Enzo Felix** — Mobile Developer
+**Enzo Felix** — Software engineer focused on AI
 
-[GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
+[Portfolio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
 
 ---
 
