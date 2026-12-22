@@ -26,6 +26,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- No login, o campo de nome e o botão Entrar são elementos separados para o leitor de tela, cada um com o seu rótulo. Antes, a tela inteira era lida como um bloco só e não dava para usar nenhum dos dois com o VoiceOver (7480219).
 - A hora e os ícones da barra de status ficam claros em todas as telas. Antes, com o sistema no modo claro, apareciam em preto sobre o fundo escuro. O app passa a se declarar sempre escuro (`userInterfaceStyle`), o que exige um build novo (db8e5f8).
 - Logos que não são quadrados, como os do React Native e do Jenkins, aparecem inteiros nas cartas (6454e10).
 - Sair da partida durante a entrada ou o preview das cartas agora cancela o início dela. Antes, a partida seguinte começava com o relógio já andando ou abria com o aviso de tempo esgotado (5096d51).

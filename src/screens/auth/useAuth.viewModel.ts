@@ -7,14 +7,17 @@ export const useAuthViewModel = () => {
 
   const { setAuthenticated } = useAuthStore();
 
+  const canSubmit = userName.length > 0;
+
   const handleSubmmit = () => {
-    if (!userName.length) return;
+    if (!canSubmit) return;
     setAuthenticated(userName);
     router.replace('/(private)/home');
   };
 
   return {
     userName,
+    canSubmit,
     setUserName,
     handleSubmmit,
   };
