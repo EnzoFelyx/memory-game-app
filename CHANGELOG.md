@@ -11,10 +11,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Testes com Jest para as regras do jogo (`GameService`), a geração de cartas (`CardsService`) e o helper de sequência.
 - CI no GitHub Actions rodando lint, formatação, typecheck e testes a cada PR e push na `main`.
 - Licença MIT.
+- Script `build:demo`, que gera a versão web do jogo para rodar dentro do portfólio, com o caminho base e a página única definidos em `app.config.js` (148104d).
+- No navegador, o Enter no campo de nome entra no jogo (09b9935).
 - Tema de desafio com os integrantes do BTS, com a cor `accent.pink` e o gradiente `lilacDark` (c2eaef6).
 
 ### Alterado
 
+- Ícones importados só da família usada (`MaterialCommunityIcons`), o que tira da versão web as fontes das outras famílias (e9adfbe).
 - Expo SDK 58 (React Native 0.88.2), com o app gerado no ciclo de vida UIScene, e Jest 30 (586ab41).
 - Dependências do Expo alinhadas às versões de patch esperadas pelo SDK 58 (`expo`, `expo-blur`, `expo-router`, `react-native-worklets` e `jest-expo`) (71194f2).
 - Código formatado com o Prettier.
@@ -26,6 +29,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- No navegador, clicar no campo de nome do login deixa digitar. Antes, o clique também fechava o teclado e tirava o foco do campo na hora (09b9935).
+- No navegador, os botões com brilho (Entrar e Jogar novamente) não mostram mais cantos pretos (09b9935).
 - No login, o campo de nome e o botão Entrar são elementos separados para o leitor de tela, cada um com o seu rótulo. Antes, a tela inteira era lida como um bloco só e não dava para usar nenhum dos dois com o VoiceOver (7480219).
 - A hora e os ícones da barra de status ficam claros em todas as telas. Antes, com o sistema no modo claro, apareciam em preto sobre o fundo escuro. O app passa a se declarar sempre escuro (`userInterfaceStyle`), o que exige um build novo (db8e5f8).
 - Logos que não são quadrados, como os do React Native e do Jenkins, aparecem inteiros nas cartas (6454e10).

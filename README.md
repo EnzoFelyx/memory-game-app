@@ -233,6 +233,7 @@ yarn lint        # ESLint
 yarn typecheck   # TypeScript sem emitir arquivos
 yarn test        # testes com Jest
 yarn format      # formata com o Prettier
+yarn build:demo  # versão web usada no portfólio (gera dist-demo/)
 ```
 
 O CI roda lint, formatação, typecheck e testes a cada pull request.
