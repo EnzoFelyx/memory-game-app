@@ -27,7 +27,9 @@ export const DiffSelectionsView: FC<ReturnType<typeof useDiffSelectionsViewModel
       </View>
 
       <View style={styles.difficultyTabs}>
-        <Animated.View style={[styles.indicator, animatedIndicatorStyle]} />
+        <View style={styles.indicatorTrack}>
+          <Animated.View style={[styles.indicator, animatedIndicatorStyle]} />
+        </View>
         {difficulties.map((difficulty, index) => (
           <DiffTab
             key={`difficulty-key-${difficulty}`}
@@ -73,17 +75,21 @@ export const styles = StyleSheet.create({
     borderColor: colors.grayscale.gray400,
     borderWidth: 1,
   },
-  indicator: {
+  // área das abas sem o respiro da borda: a largura do destaque é um terço dela
+  indicatorTrack: {
     position: 'absolute',
-    width: '33.33%',
     top: 4,
-    zIndex: 0,
-    borderRadius: 100,
-    left: 0,
+    right: 4,
     bottom: 4,
+    left: 4,
+    zIndex: 0,
+  },
+  indicator: {
+    flex: 1,
+    width: '33.33%',
+    borderRadius: 100,
     backgroundColor: colors.grayscale.gray500,
     borderColor: colors.grayscale.gray400,
     borderWidth: 1,
-    marginLeft: 4,
   },
 });

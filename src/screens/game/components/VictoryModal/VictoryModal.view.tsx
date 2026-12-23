@@ -106,7 +106,6 @@ const style = StyleSheet.create({
   buttonGradient: {
     borderRadius: 100,
     width: '100%',
-    marginBottom: 12,
     padding: 12,
     alignItems: 'center',
   },
@@ -132,6 +131,8 @@ const style = StyleSheet.create({
     color: colors.accent.lightPurple,
   },
   buttonGlow: {
+    // a margem fica fora do botão com brilho: dentro dele, no navegador, a sombra preenche o espaço
+    marginBottom: 12,
     // no navegador, a sombra segue a borda desta View: sem o raio, os cantos do botão ficam pretos
     borderRadius: 50,
     shadowColor: colors.accent.purple,
