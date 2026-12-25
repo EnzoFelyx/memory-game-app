@@ -27,8 +27,8 @@ Jogo da memória para celular em React Native, com cartas em 3D e uma camada pr�
 - **Histórico com pódio:** vitórias salvas no aparelho, tempo médio e exclusão com um deslize.
 - **Saída protegida:** sair no meio da partida pausa o jogo e pede confirmação, no Android e no iOS.
 
-| Desafios | Prévia | Partida | Vitória | Histórico |
-|:---:|:---:|:---:|:---:|:---:|
+|                                       Desafios                                        |                                            Prévia                                             |                                                 Partida                                                  |                                         Vitória                                         |                                           Histórico                                            |
+| :-----------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
 | <img src="docs/screenshots/home.png" width="150" alt="Escolha de tema e dificuldade"> | <img src="docs/screenshots/preview.png" width="150" alt="Prévia com todas as cartas abertas"> | <img src="docs/screenshots/partida.png" width="150" alt="Partida em andamento, com duas cartas abertas"> | <img src="docs/screenshots/vitoria.png" width="150" alt="Aviso de vitória com confete"> | <img src="docs/screenshots/historico.png" width="150" alt="Histórico com pódio e tempo médio"> |
 
 ## Decisões técnicas
@@ -98,14 +98,14 @@ yarn build:demo  # versão web usada no portfólio
 
 ## Stack e estrutura
 
-| Tecnologia | Papel no projeto |
-|---|---|
-| React Native, Expo e TypeScript | Base do app |
-| Expo Router | Rotas por arquivos, públicas e privadas |
-| Reanimated e Worklets | Toda a animação, na UI thread |
-| Gesture Handler | Deslize para apagar no histórico |
-| Zustand e AsyncStorage | Estado do jogo; sessão e ranking salvos no aparelho |
-| Jest | Testes das regras |
+| Tecnologia                      | Papel no projeto                                    |
+| ------------------------------- | --------------------------------------------------- |
+| React Native, Expo e TypeScript | Base do app                                         |
+| Expo Router                     | Rotas por arquivos, públicas e privadas             |
+| Reanimated e Worklets           | Toda a animação, na UI thread                       |
+| Gesture Handler                 | Deslize para apagar no histórico                    |
+| Zustand e AsyncStorage          | Estado do jogo; sessão e ranking salvos no aparelho |
+| Jest                            | Testes das regras                                   |
 
 O app segue **MVVM**: a View só renderiza o que o ViewModel entrega.
 

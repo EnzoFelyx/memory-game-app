@@ -27,8 +27,8 @@ A mobile memory game in React Native, with 3D cards and its own animation layer 
 - **History with a podium:** wins saved on the device, average time, and swipe to delete.
 - **Guarded exit:** leaving mid-match pauses the game and asks for confirmation, on Android and iOS.
 
-| Challenges | Preview | Match | Victory | History |
-|:---:|:---:|:---:|:---:|:---:|
+|                                       Challenges                                       |                                          Preview                                           |                                               Match                                               |                                         Victory                                          |                                               History                                               |
+| :------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: |
 | <img src="docs/screenshots/home.png" width="150" alt="Theme and difficulty selection"> | <img src="docs/screenshots/preview.png" width="150" alt="Preview with every card face up"> | <img src="docs/screenshots/partida.png" width="150" alt="Match in progress, with two cards open"> | <img src="docs/screenshots/vitoria.png" width="150" alt="Victory message with confetti"> | <img src="docs/screenshots/historico.png" width="150" alt="History with a podium and average time"> |
 
 ## Technical decisions
@@ -98,14 +98,14 @@ yarn build:demo  # web version used in the portfolio
 
 ## Stack and structure
 
-| Technology | Role in the project |
-|---|---|
-| React Native, Expo, and TypeScript | App foundation |
-| Expo Router | File-based routes, public and private |
-| Reanimated and Worklets | All animation, on the UI thread |
-| Gesture Handler | Swipe to delete in the history |
-| Zustand and AsyncStorage | Game state; session and ranking saved on the device |
-| Jest | Tests for the rules |
+| Technology                         | Role in the project                                 |
+| ---------------------------------- | --------------------------------------------------- |
+| React Native, Expo, and TypeScript | App foundation                                      |
+| Expo Router                        | File-based routes, public and private               |
+| Reanimated and Worklets            | All animation, on the UI thread                     |
+| Gesture Handler                    | Swipe to delete in the history                      |
+| Zustand and AsyncStorage           | Game state; session and ranking saved on the device |
+| Jest                               | Tests for the rules                                 |
 
 The app follows **MVVM**: the View only renders what the ViewModel returns.
 
