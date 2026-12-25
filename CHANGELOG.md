@@ -17,6 +17,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- README mais curto, em PT e EN, com o link para jogar no navegador e a partida animada no topo. Os detalhes técnicos foram para `docs/arquitetura.md` e `docs/architecture.md` (4d925eb).
 - Ícones importados só da família usada (`MaterialCommunityIcons`), o que tira da versão web as fontes das outras famílias (e9adfbe).
 - Expo SDK 58 (React Native 0.88.2), com o app gerado no ciclo de vida UIScene, e Jest 30 (586ab41).
 - Dependências do Expo alinhadas às versões de patch esperadas pelo SDK 58 (`expo`, `expo-blur`, `expo-router`, `react-native-worklets` e `jest-expo`) (71194f2).
