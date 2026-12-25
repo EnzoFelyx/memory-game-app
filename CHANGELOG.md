@@ -29,6 +29,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 
+- No navegador, o histórico rola por baixo da barra de status, que fica transparente (3856bb2).
 - O destaque da dificuldade escolhida não passa mais da borda quando "Difícil" está selecionado (88c8b2a).
 - No navegador, a tela de vitória não mostra mais uma faixa escura embaixo do botão "Jogar novamente" (c0c40de).
 - O logo no verso das cartas aparece inteiro em telas estreitas, como a do iPhone SE (8665474).
