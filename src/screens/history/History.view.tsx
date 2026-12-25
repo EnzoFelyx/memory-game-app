@@ -1,3 +1,4 @@
+import { useTopInset } from '@/shared/hooks/useTopInset';
 import { colors } from '@/styles/colors';
 import { FC } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
@@ -13,8 +14,10 @@ export const HistoryView: FC<ReturnType<typeof useHistoryViewModel>> = ({
   deleteScore,
   logout,
 }) => {
+  const { edges, contentTop } = useTopInset();
+
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView edges={[...edges, 'right', 'bottom', 'left']} style={styles.container}>
       <View style={styles.content}>
         <FlatList
           data={matches}
@@ -26,6 +29,7 @@ export const HistoryView: FC<ReturnType<typeof useHistoryViewModel>> = ({
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
             paddingHorizontal: 24,
+            paddingTop: contentTop,
           }}
           ListHeaderComponent={() => (
             <ListHeader avarageTime={avarageTime} totalGames={totalGames} onLogout={logout} />
